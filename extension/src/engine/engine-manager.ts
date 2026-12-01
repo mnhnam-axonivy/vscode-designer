@@ -17,6 +17,7 @@ import { CmsEditorProvider } from '../editors/cms-editor/cms-editor-provider';
 import { CustomFieldEditorProvider } from '../editors/custom-field-editor/custom-field-editor-provider';
 import { DatabaseEditorProvider } from '../editors/database-editor/database-editor-provider';
 import DataClassEditorProvider from '../editors/dataclass-editor/dataclass-editor-provider';
+import { DmnRuleEditorProvider } from '../editors/dmn-rule-editor/dmn-rule-editor-provider';
 import FormEditorProvider from '../editors/form-editor/form-editor-provider';
 import { IvyLanguageServerClientProvider } from '../editors/ivy-language-server/ivy-language-server-client';
 import { PersistenceEditorProvider } from '../editors/persistence-editor/persistence-editor-provider';
@@ -164,6 +165,7 @@ export class IvyEngineManager {
     FormEditorProvider.register(this.context, this.websocketUrl);
     VariableEditorProvider.register(this.context, this.websocketUrl);
     CmsEditorProvider.register(this.context, this.websocketUrl);
+    DmnRuleEditorProvider.register(this.context, this.websocketUrl);
     DatabaseEditorProvider.register(this.context, this.websocketUrl);
     DataClassEditorProvider.register(this.context, this.websocketUrl);
     RoleEditorProvider.register(this.context, this.websocketUrl);

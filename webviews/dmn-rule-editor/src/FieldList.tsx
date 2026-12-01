@@ -10,7 +10,7 @@ type FieldItem = BasicComboboxItem & { field: RuleField };
 const fieldItem = (field: RuleField): FieldItem => ({ value: field.id, label: `${field.dataClass}.${field.name}`, field });
 
 const matchesQuery = ({ field }: FieldItem, query: string) => {
-  const text = `${field.dataClass}.${field.name} ${field.type} ${field.namespace} ${field.project}`.toLowerCase();
+  const text = `${field.dataClass}.${field.name} ${field.simpleType} ${field.namespace}`.toLowerCase();
   return query
     .toLowerCase()
     .split(' ')
@@ -61,7 +61,7 @@ export const FieldList = ({ title, help, fields, value, onChange, excludedIds }:
               {!field.supported && `${t('unsupportedType')} `}
               {field.dataClass}.<b>{field.name}</b>
             </span>
-            <span className='ml-auto shrink-0 text-n700'>{field.type}</span>
+            <span className='ml-auto shrink-0 text-n700'>{field.simpleType}</span>
           </Flex>
         )}
       />

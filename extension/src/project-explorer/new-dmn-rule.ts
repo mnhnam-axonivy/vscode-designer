@@ -1,10 +1,9 @@
 import fs from 'fs';
 import path from 'path';
-import type { ExtensionContext } from 'vscode';
 import { l10n, Uri, workspace } from 'vscode';
+import { executeCommand } from '../base/commands';
 import { logErrorMessage } from '../base/logging-util';
 import { generateDmn } from '../editors/dmn-rule-editor/dmn-generator';
-import { openDmnRulePanel } from '../editors/dmn-rule-editor/dmn-rule-panel';
 import { type AddCommandSelectionContext } from './ivy-project-explorer';
 import {
   type InputStep,
@@ -24,7 +23,16 @@ interface NewDmnRuleState extends MSStateBase {
 
 const DMN_FOLDER = 'dmn';
 
-export const addNewDmnRule = async (selectionContext: AddCommandSelectionContext, context: ExtensionContext) => {
+/** The panel to choose the inputs and outputs exists once the engine is started: before, the new file opens as it is. */
+const openDmnRuleEditor = async (uri: Uri, model: string, projectPath: string) => {
+  try {
+    await executeCommand('ivyEditor.openDmnRuleEditor', uri, model, projectPath);
+  } catch {
+    await executeCommand('vscode.open', uri);
+  }
+};
+
+export const addNewDmnRule = async (selectionContext: AddCommandSelectionContext) => {
   const dmnRuleUri = (projectPath: string, name: string) => Uri.joinPath(Uri.file(projectPath), DMN_FOLDER, `${name}.dmn`);
 
   const validateName = (typedName: string): string | undefined => {
@@ -109,7 +117,7 @@ export const addNewDmnRule = async (selectionContext: AddCommandSelectionContext
     const dmnRule = dmnRuleUri(newDmnRuleData.project.path, newDmnRuleData.name);
     await workspace.fs.createDirectory(Uri.joinPath(Uri.file(newDmnRuleData.project.path), DMN_FOLDER));
     await workspace.fs.writeFile(dmnRule, new TextEncoder().encode(template));
-    openDmnRulePanel(context, newDmnRuleData.name, dmnRule, newDmnRuleData.project.path);
+    await openDmnRuleEditor(dmnRule, newDmnRuleData.name, newDmnRuleData.project.path);
   } else {
     throw new MultiStepInvalidStateError(
       'DMN rule creation failed due to corrupted input state. name or project selection is undefined. Current input state: ' +

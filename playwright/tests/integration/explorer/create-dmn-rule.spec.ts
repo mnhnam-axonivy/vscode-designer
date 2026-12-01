@@ -43,7 +43,7 @@ test('DMN Rule name is checked', async ({ wsPage }) => {
 
   await explorer.addDmnRule(ruleName);
   await expect(wsPage.quickInputMessage).toBeVisible();
-  await expect(wsPage.quickInputMessage).toHaveText(`A DMN rule with this name already exists: dmn/${ruleName}.dmn. Choose another name: rules are found by their names.`);
+  await expect(wsPage.quickInputMessage).toHaveText(`A DMN rule with this name already exists: dmn/${ruleName}.dmn`);
 
   await wsPage.provideUserInput('member discount');
   await expect(wsPage.quickInputMessage).toHaveText('Only letters, digits, and underscores are allowed -- Separate by single "." or "-" -- No spaces -- Cannot be empty');

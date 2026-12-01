@@ -1,39 +1,26 @@
-import {
-  Button,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  ComboboxList,
-  ComboboxRoot,
-  ComboboxTrigger,
-  Flex,
-  Label
-} from '@axonivy/ui-components';
-import { IvyIcons } from '@axonivy/ui-icons';
+import { BasicMultiCombobox, cn, Flex, Label, type BasicComboboxItem } from '@axonivy/ui-components';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { RuleField } from './protocol';
 
-export type FieldRow = { key: number; field: RuleField | null };
-
 const MAX_RESULTS = 50;
 
-const fieldLabel = (field: RuleField) => `${field.dataClass}.${field.name}`;
+type FieldItem = BasicComboboxItem & { field: RuleField };
+
+const fieldItem = (field: RuleField): FieldItem => ({ value: field.id, label: `${field.dataClass}.${field.name}`, field });
 
 // built once per field: the search runs for every field on every keystroke
 const searchTexts = new WeakMap<RuleField, string>();
 const searchText = (field: RuleField) => {
   let text = searchTexts.get(field);
   if (text === undefined) {
-    text = `${fieldLabel(field)} ${field.type} ${field.namespace} ${field.project}`.toLowerCase();
+    text = `${field.dataClass}.${field.name} ${field.type} ${field.namespace} ${field.project}`.toLowerCase();
     searchTexts.set(field, text);
   }
   return text;
 };
 
-const matchesQuery = (field: RuleField, query: string) => {
+const matchesQuery = ({ field }: FieldItem, query: string) => {
   const text = searchText(field);
   // two blanks in a row give an empty word, which is in every text
   return query
@@ -42,97 +29,55 @@ const matchesQuery = (field: RuleField, query: string) => {
     .every(word => text.includes(word));
 };
 
-type FieldSearchProps = {
-  fields: RuleField[];
-  takenFieldIds: Set<string>;
-  value: RuleField | null;
-  onChange: (field: RuleField | null) => void;
-  autoFocus: boolean;
-};
-
-const FieldSearch = ({ fields, takenFieldIds, value, onChange, autoFocus }: FieldSearchProps) => {
-  const { t } = useTranslation();
-  const items = useMemo(
-    () => fields.filter(field => field.id === value?.id || !takenFieldIds.has(field.id)),
-    [fields, takenFieldIds, value]
-  );
-  return (
-    <ComboboxRoot<RuleField>
-      items={items}
-      value={value}
-      onValueChange={field => {
-        if (!field || field.supported) {
-          onChange(field);
-        }
-      }}
-      itemToStringLabel={fieldLabel}
-      isItemEqualToValue={(item, other) => item.id === other.id}
-      filter={matchesQuery}
-      limit={MAX_RESULTS}
-      autoHighlight
-    >
-      <ComboboxInputGroup className='flex-1'>
-        <ComboboxInput placeholder={t('searchPlaceholder')} autoFocus={autoFocus} />
-        <ComboboxTrigger />
-      </ComboboxInputGroup>
-      <ComboboxContent>
-        <ComboboxEmpty>{t('noFieldFound')}</ComboboxEmpty>
-        <ComboboxList>
-          {(field: RuleField) => (
-            <ComboboxItem key={field.id} value={field} disabled={!field.supported}>
-              <Flex alignItems='center' gap={2} className='w-full min-w-0'>
-                <span className='truncate'>
-                  {!field.supported && `${t('unsupportedType')} `}
-                  {field.dataClass}.<b>{field.name}</b>
-                </span>
-                <span className='ml-auto shrink-0 text-n700'>{field.type}</span>
-              </Flex>
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </ComboboxRoot>
-  );
-};
-
 type FieldListProps = {
   title: string;
   help: string;
   fields: RuleField[];
-  rows: FieldRow[];
-  onChange: (rows: FieldRow[]) => void;
-  focusedRowKey?: number;
-  onAdd: () => void;
-  takenFieldIds: Set<string>;
+  /** ids of the chosen fields */
+  value: string[];
+  onChange: (value: string[]) => void;
+  /** ids of the fields chosen in the other list: a field is an input or an output, not both */
+  excludedIds: string[];
 };
 
-export const FieldList = ({ title, help, fields, rows, onChange, focusedRowKey, onAdd, takenFieldIds }: FieldListProps) => {
+export const FieldList = ({ title, help, fields, value, onChange, excludedIds }: FieldListProps) => {
   const { t } = useTranslation();
-  const replaceField = (key: number, field: RuleField | null) => onChange(rows.map(row => (row.key === key ? { key, field } : row)));
-  const removeRow = (key: number) => onChange(rows.filter(row => row.key !== key));
+  const items = useMemo(() => {
+    const excluded = new Set(excludedIds);
+    return fields.filter(field => !excluded.has(field.id)).map(fieldItem);
+  }, [fields, excludedIds]);
+  const chosen = useMemo(() => {
+    const itemsById = new Map(items.map(item => [item.value, item]));
+    return value.flatMap(id => itemsById.get(id) ?? []);
+  }, [items, value]);
+  // a field of an unsupported type is listed, but choosing it changes nothing
+  const choose = (selected: FieldItem[]) => onChange(selected.filter(item => item.field.supported).map(item => item.value));
   return (
     <Flex direction='column' gap={2}>
       <Flex direction='column' gap={1}>
         <Label>{title}</Label>
         <span className='text-xs text-n700'>{help}</span>
       </Flex>
-      {rows.map(row => (
-        <Flex key={row.key} alignItems='center' gap={1}>
-          <FieldSearch
-            fields={fields}
-            takenFieldIds={takenFieldIds}
-            value={row.field}
-            onChange={field => replaceField(row.key, field)}
-            autoFocus={row.key === focusedRowKey}
-          />
-          <Button icon={IvyIcons.Trash} aria-label={t('remove')} title={t('remove')} onClick={() => removeRow(row.key)} />
-        </Flex>
-      ))}
-      <Flex>
-        <Button icon={IvyIcons.Plus} onClick={onAdd}>
-          {t('addMore')}
-        </Button>
-      </Flex>
+      <BasicMultiCombobox<FieldItem>
+        items={items}
+        value={chosen}
+        onValueChange={choose}
+        filter={matchesQuery}
+        limit={MAX_RESULTS}
+        autoHighlight
+        placeholder={t('searchPlaceholder')}
+        emptyLabel={t('noFieldFound')}
+        chipRemoveLabel={t('remove')}
+        itemRenderer={({ field }) => (
+          <Flex alignItems='center' gap={2} className={cn('w-full min-w-0', !field.supported && 'opacity-50')}>
+            <span className='truncate'>
+              {!field.supported && `${t('unsupportedType')} `}
+              {field.dataClass}.<b>{field.name}</b>
+            </span>
+            <span className='ml-auto shrink-0 text-n700'>{field.type}</span>
+          </Flex>
+        )}
+      />
     </Flex>
   );
 };

@@ -1,5 +1,4 @@
 {
-  "addMore": "Add more",
   "create": "Create decision table",
   "inputs": "Inputs",
   "inputsHelp": "The fields the decision reads. Each becomes an input named like its field.",

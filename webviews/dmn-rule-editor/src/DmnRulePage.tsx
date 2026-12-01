@@ -1,33 +1,10 @@
 import { Button, Flex, Message, Spinner } from '@axonivy/ui-components';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { HOST_EXTENSION } from 'vscode-messenger-common';
 import type { Messenger } from 'vscode-messenger-webview';
-import { FieldList, type FieldRow } from './FieldList';
+import { FieldList } from './FieldList';
 import { DmnRuleEditorApplyRequest, DmnRuleEditorInitRequest, DmnRuleEditorSkipNotification, type DmnRuleEditorInit } from './protocol';
-
-const chosenIds = (rows: FieldRow[]) => rows.flatMap(row => (row.field ? [row.field.id] : []));
-
-const useFieldRows = () => {
-  const nextRowKeyRef = useRef(2);
-  const [inputs, setInputs] = useState<FieldRow[]>([{ key: 0, field: null }]);
-  const [outputs, setOutputs] = useState<FieldRow[]>([{ key: 1, field: null }]);
-  const [focusedRowKey, setFocusedRowKey] = useState(0);
-  const addRowTo = (rows: FieldRow[], setRows: (rows: FieldRow[]) => void) => () => {
-    const key = nextRowKeyRef.current++;
-    setRows([...rows, { key, field: null }]);
-    setFocusedRowKey(key);
-  };
-  return {
-    inputs,
-    setInputs,
-    addInput: addRowTo(inputs, setInputs),
-    outputs,
-    setOutputs,
-    addOutput: addRowTo(outputs, setOutputs),
-    focusedRowKey
-  };
-};
 
 const Loading = () => (
   <Flex alignItems='center' justifyContent='center' className='h-screen'>
@@ -63,14 +40,14 @@ const NoDataClasses = ({ model, onSkip }: { model: string; onSkip: () => void })
 export const DmnRulePage = ({ messenger }: { messenger: Messenger }) => {
   const { t } = useTranslation();
   const [ruleData, setRuleData] = useState<DmnRuleEditorInit>();
-  const rows = useFieldRows();
+  const [inputs, setInputs] = useState<string[]>([]);
+  const [outputs, setOutputs] = useState<string[]>([]);
   const [error, setError] = useState<string>();
   const [applying, setApplying] = useState(false);
 
   useEffect(() => {
     messenger.sendRequest(DmnRuleEditorInitRequest, HOST_EXTENSION).then(setRuleData);
   }, [messenger]);
-  const takenFieldIds = useMemo(() => new Set([...chosenIds(rows.inputs), ...chosenIds(rows.outputs)]), [rows.inputs, rows.outputs]);
 
   if (!ruleData) {
     return <Loading />;
@@ -80,12 +57,10 @@ export const DmnRulePage = ({ messenger }: { messenger: Messenger }) => {
     return <NoDataClasses model={ruleData.model} onSkip={skip} />;
   }
 
-  const inputIds = chosenIds(rows.inputs);
-  const outputIds = chosenIds(rows.outputs);
   const apply = async () => {
     setApplying(true);
     try {
-      const result = await messenger.sendRequest(DmnRuleEditorApplyRequest, HOST_EXTENSION, { inputs: inputIds, outputs: outputIds });
+      const result = await messenger.sendRequest(DmnRuleEditorApplyRequest, HOST_EXTENSION, { inputs, outputs });
       setError(result.error);
     } finally {
       setApplying(false);
@@ -99,25 +74,21 @@ export const DmnRulePage = ({ messenger }: { messenger: Messenger }) => {
         title={t('inputs')}
         help={t('inputsHelp')}
         fields={ruleData.fields}
-        rows={rows.inputs}
-        onChange={rows.setInputs}
-        focusedRowKey={rows.focusedRowKey}
-        onAdd={rows.addInput}
-        takenFieldIds={takenFieldIds}
+        value={inputs}
+        onChange={setInputs}
+        excludedIds={outputs}
       />
       <FieldList
         title={t('outputs')}
         help={t('outputsHelp')}
         fields={ruleData.fields}
-        rows={rows.outputs}
-        onChange={rows.setOutputs}
-        focusedRowKey={rows.focusedRowKey}
-        onAdd={rows.addOutput}
-        takenFieldIds={takenFieldIds}
+        value={outputs}
+        onChange={setOutputs}
+        excludedIds={inputs}
       />
       {error && <Message variant='error' message={error} />}
       <Flex gap={2}>
-        <Button variant='primary' size='large' disabled={applying || inputIds.length === 0 || outputIds.length === 0} onClick={apply}>
+        <Button variant='primary' size='large' disabled={applying || inputs.length === 0 || outputs.length === 0} onClick={apply}>
           {t('create')}
         </Button>
         <Button size='large' onClick={skip}>

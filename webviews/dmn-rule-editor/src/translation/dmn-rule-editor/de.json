@@ -1,5 +1,4 @@
 {
-  "addMore": "Weitere hinzufügen",
   "create": "Entscheidungstabelle erstellen",
   "inputs": "Eingaben",
   "inputsHelp": "Die Felder, die die Entscheidung liest. Jedes wird zu einer Eingabe mit dem Namen des Felds.",

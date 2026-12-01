@@ -65,7 +65,7 @@ export const FieldList = ({ title, help, fields, value, onChange, excludedIds }:
         filter={matchesQuery}
         limit={MAX_RESULTS}
         autoHighlight
-        placeholder={t('searchPlaceholder')}
+        placeholder={chosen.length === 0 ? t('searchPlaceholder') : undefined}
         emptyLabel={t('noFieldFound')}
         chipRemoveLabel={t('remove')}
         itemRenderer={({ field }) => (

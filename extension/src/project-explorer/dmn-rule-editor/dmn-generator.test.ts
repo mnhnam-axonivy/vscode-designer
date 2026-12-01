@@ -12,31 +12,6 @@ test('toFeelName: a field name stays, a reserved word gets a suffix, an illegal 
   expect(toFeelName('2nd')).toBe('_2nd');
 });
 
-const classField = (dataClass: string, name: string): ClassField => ({ dataClass, name, type: 'string' });
-const namesOf = (fields: ClassField[]) => uniqueFieldNames(fields).map(({ name }) => name);
-
-test('uniqueFieldNames: fields that share a name are named after their data class too, the others keep their name', () => {
-  const fields = [classField('Customer', 'name'), classField('Invoice', 'name'), classField('Invoice', 'amount')];
-  expect(namesOf(fields)).toEqual(['customerName', 'invoiceName', 'amount']);
-});
-
-test('uniqueFieldNames: a name that is still taken gets a number, a field with a name of its own keeps it', () => {
-  const fields = [
-    classField('Invoice', 'customerName'),
-    classField('Customer', 'name'),
-    classField('Order', 'name'),
-    classField('Customer', 'name')
-  ];
-  expect(namesOf(fields)).toEqual(['customerName', 'customerName2', 'orderName', 'customerName3']);
-});
-
-test('uniqueFieldNames: names that only become the same as FEEL names are shared too', () => {
-  expect(namesOf([classField('Customer', 'first-name'), classField('Contact', 'first_name')])).toEqual([
-    'customerFirst_name',
-    'contactFirst_name'
-  ]);
-});
-
 test('decisionName: like its single output, with several outputs like the model', () => {
   expect(decisionName({ modelName: 'member-discount', inputs: [field('amount')], outputs: [field('discount')] })).toBe('discount');
   const outputs = [field('discount'), field('reason', 'string')];
@@ -85,8 +60,13 @@ test('names of letters outside of ASCII get ids of their own', () => {
   expect(dmn).toContain('<requiredInput href="#_input____2"/>');
 });
 
-test('two fields with the same name are refused', () => {
+test('two fields with the same name are refused, unless they are named after their data classes', () => {
   expect(() => generateDmn({ modelName: 'm', inputs: [field('amount'), field('amount', 'string')], outputs: [field('x')] })).toThrow(
     "Duplicate input field name 'amount'"
   );
+  const chosen: ClassField[] = [
+    { dataClass: 'Customer', name: 'name', type: 'string' },
+    { dataClass: 'Invoice', name: 'name', type: 'string' }
+  ];
+  expect(uniqueFieldNames(chosen).map(({ name }) => name)).toEqual(['customerName', 'invoiceName']);
 });

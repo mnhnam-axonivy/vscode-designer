@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { decisionName, type DmnField, generateDmn } from './dmn-generator';
+import { type ClassField, decisionName, type DmnField, generateDmn, uniqueFieldNames } from './dmn-generator';
 import type { DmnType } from './dmn-type';
 import { toFeelName } from './feel-name';
 
@@ -10,6 +10,31 @@ test('toFeelName: a field name stays, a reserved word gets a suffix, an illegal 
   expect(toFeelName('function')).toBe('function_');
   expect(toFeelName('total-amount')).toBe('total_amount');
   expect(toFeelName('2nd')).toBe('_2nd');
+});
+
+const classField = (dataClass: string, name: string): ClassField => ({ dataClass, name, type: 'string' });
+const namesOf = (fields: ClassField[]) => uniqueFieldNames(fields).map(({ name }) => name);
+
+test('uniqueFieldNames: fields that share a name are named after their data class too, the others keep their name', () => {
+  const fields = [classField('Customer', 'name'), classField('Invoice', 'name'), classField('Invoice', 'amount')];
+  expect(namesOf(fields)).toEqual(['customerName', 'invoiceName', 'amount']);
+});
+
+test('uniqueFieldNames: a name that is still taken gets a number, a field with a name of its own keeps it', () => {
+  const fields = [
+    classField('Invoice', 'customerName'),
+    classField('Customer', 'name'),
+    classField('Order', 'name'),
+    classField('Customer', 'name')
+  ];
+  expect(namesOf(fields)).toEqual(['customerName', 'customerName2', 'orderName', 'customerName3']);
+});
+
+test('uniqueFieldNames: names that only become the same as FEEL names are shared too', () => {
+  expect(namesOf([classField('Customer', 'first-name'), classField('Contact', 'first_name')])).toEqual([
+    'customerFirst_name',
+    'contactFirst_name'
+  ]);
 });
 
 test('decisionName: like its single output, with several outputs like the model', () => {

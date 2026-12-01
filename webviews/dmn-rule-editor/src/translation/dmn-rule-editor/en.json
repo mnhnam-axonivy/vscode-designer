@@ -3,13 +3,13 @@
   "inputs": "Inputs",
   "inputsHelp": "The fields the decision reads.",
   "intro": "Choose fields of your data classes: each becomes an input or an output of the decision table. Fields of the types String, Number and Boolean can be chosen; a field of another type is marked \"(unsupported type)\".",
-  "noDataClasses": "No data class was found in this project or in the projects it requires. Skip, and define the inputs and outputs in the DMN editor.",
+  "noDataClasses": "No data class was found in this project or in its project dependencies. Skip, and define the inputs and outputs in the DMN editor.",
   "noFieldFound": "No field found",
   "outputs": "Outputs",
   "outputsHelp": "The fields the decision fills.",
   "remove": "Remove",
   "searchPlaceholder": "Search a field of a data class, e.g. Customer segment",
-  "skip": "Skip, keep the empty table",
+  "skip": "Skip, keep the default table",
   "title": "Inputs and outputs of {{model}}",
   "unsupportedType": "(unsupported type)"
 }

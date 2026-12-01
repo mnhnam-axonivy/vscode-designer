@@ -4,7 +4,7 @@ import path from 'path';
 import { expect, test } from 'vitest';
 import { type DataClass, dmnTypeOf, parseDataClass, readDataClasses, ruleFields } from './dataclass-fields';
 
-test('dmnTypeOf: a text, a number and a truth value, with or without their own Java package', () => {
+test('dmnTypeOf: String, Number and Boolean, with or without their own Java package', () => {
   expect(['String', 'java.lang.String'].map(dmnTypeOf)).toEqual(['string', 'string']);
   expect(['Boolean', 'java.lang.Boolean', 'boolean'].map(dmnTypeOf)).toEqual(['boolean', 'boolean', 'boolean']);
   const numbers = [

@@ -6,7 +6,7 @@ import type { NotificationType, RequestType } from 'vscode-messenger-common';
 import { executeCommand } from '../../base/commands';
 import { extensionLogOutputChannel } from '../../base/extension-output-channel';
 import { IvyEngineManager } from '../../engine/engine-manager';
-import { getTransitiveDependencyIds } from '../../project-explorer/ivy-project-tree-data-provider';
+import { getDependencyIds } from '../../project-explorer/ivy-project-tree-data-provider';
 import { createWebViewContent } from '../webview-helper';
 import { type DataClass, dmnTypeOf, fieldId, readDataClasses, type RuleField, ruleFields } from './dataclass-fields';
 import { type DmnField, generateDmn } from './dmn-generator';
@@ -17,7 +17,7 @@ const initType: RequestType<void, { model: string; fields: RuleField[] }> = { me
 const applyType: RequestType<Selection, { error?: string }> = { method: 'dmnRuleEditor/apply' };
 const skipType: NotificationType<void> = { method: 'dmnRuleEditor/skip' };
 
-/** The project, followed by the projects it requires that are not packed: a packed project has no data class files. */
+/** The project, followed by its project dependencies that are not IARs: an IAR has no data class files. */
 const projectDirectories = async (projectDirectory: string) => {
   const projects = (await IvyEngineManager.instance.projects(true)) ?? [];
   const project = projects.find(
@@ -26,9 +26,9 @@ const projectDirectories = async (projectDirectory: string) => {
   if (!project) {
     return [projectDirectory];
   }
-  const dependencyIds = getTransitiveDependencyIds(project, new Map(projects.map(candidate => [candidate.id.id, candidate])));
-  const required = projects.filter(candidate => !candidate.id.isIar && dependencyIds.has(candidate.id.id));
-  return [projectDirectory, ...required.map(candidate => candidate.projectDirectory)];
+  const dependencyIds = getDependencyIds(project, new Map(projects.map(candidate => [candidate.id.id, candidate])));
+  const dependencies = projects.filter(candidate => !candidate.id.isIar && dependencyIds.has(candidate.id.id));
+  return [projectDirectory, ...dependencies.map(dependency => dependency.projectDirectory)];
 };
 
 const chosenFields = (ids: string[], dataClasses: DataClass[]): DmnField[] =>

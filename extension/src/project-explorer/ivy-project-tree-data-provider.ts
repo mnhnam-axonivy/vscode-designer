@@ -39,20 +39,16 @@ export interface Entry {
 const IVY_PROJECT_CONTEXT_VALUE = 'ivyProject';
 const IVY_PROJECT_REQUIRES_CONVERSION_CONTEXT_VALUE = 'requiresConversion';
 
-export const getTransitiveDependencyIds = (project: ProjectBean, projectsById: Map<string, ProjectBean>) => {
+export const getDependencyIds = (project: ProjectBean, projectsById: Map<string, ProjectBean>) => {
   const dependencyIds = new Set<string>();
-  const addDependencyAndTransitives = (dependencyId: string) => {
+  const addDependency = (dependencyId: string) => {
     if (dependencyIds.has(dependencyId)) {
       return;
     }
     dependencyIds.add(dependencyId);
-    projectsById.get(dependencyId)?.dependencies?.forEach(dependency => {
-      addDependencyAndTransitives(dependency.id);
-    });
+    projectsById.get(dependencyId)?.dependencies?.forEach(dependency => addDependency(dependency.id));
   };
-  project.dependencies.forEach(dependency => {
-    addDependencyAndTransitives(dependency.id);
-  });
+  project.dependencies.forEach(dependency => addDependency(dependency.id));
   return dependencyIds;
 };
 
@@ -201,7 +197,7 @@ export class IvyProjectTreeDataProvider implements TreeDataProvider<Entry> {
       return [];
     }
     const projectsById = new Map(engineProjects.map(project => [project.id.id, project]));
-    const dependencyIds = getTransitiveDependencyIds(workspaceProject, projectsById);
+    const dependencyIds = getDependencyIds(workspaceProject, projectsById);
     return engineIarProjects.filter(project => dependencyIds.has(project.id.id));
   }
 

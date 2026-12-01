@@ -126,7 +126,7 @@ export const generateDmn = (rule: DmnRule) => {
       namespace: `https://axonivy.com/dmn/${rule.model}`,
       expressionLanguage: 'https://www.omg.org/spec/DMN/20230324/FEEL/',
       typeLanguage: 'https://www.omg.org/spec/DMN/20230324/FEEL/',
-      exporter: 'Axon Ivy Designer'
+      exporter: 'Axon Ivy PRO Designer'
     }),
     description: rule.description,
     ...(onlyOutput(outputs) ? {} : { itemDefinition: itemDefinition(resultType, outputs) }),

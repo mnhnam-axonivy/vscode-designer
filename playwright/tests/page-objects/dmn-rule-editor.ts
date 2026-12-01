@@ -21,7 +21,7 @@ export class DmnRuleEditor {
     this.inputs = this.view.getByRole('combobox').nth(0);
     this.outputs = this.view.getByRole('combobox').nth(1);
     this.createButton = this.view.getByRole('button', { name: 'Create decision table' });
-    this.skipButton = this.view.getByRole('button', { name: 'Skip, keep the empty table' });
+    this.skipButton = this.view.getByRole('button', { name: 'Skip, keep the default table' });
   }
 
   async expectVisible() {

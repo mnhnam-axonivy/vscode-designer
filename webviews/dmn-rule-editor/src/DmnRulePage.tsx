@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { HOST_EXTENSION } from 'vscode-messenger-common';
 import type { Messenger } from 'vscode-messenger-webview';
 import { FieldList, type FieldRow } from './FieldList';
-import { DmnRuleApplyRequest, DmnRuleInitRequest, DmnRuleSkipNotification, type DmnRuleInit } from './protocol';
+import { DmnRuleEditorApplyRequest, DmnRuleEditorInitRequest, DmnRuleEditorSkipNotification, type DmnRuleEditorInit } from './protocol';
 
 const chosenIds = (rows: FieldRow[]) => rows.flatMap(row => (row.field ? [row.field.id] : []));
 
@@ -62,20 +62,20 @@ const NoDataClasses = ({ model, onSkip }: { model: string; onSkip: () => void })
 
 export const DmnRulePage = ({ messenger }: { messenger: Messenger }) => {
   const { t } = useTranslation();
-  const [ruleData, setRuleData] = useState<DmnRuleInit>();
+  const [ruleData, setRuleData] = useState<DmnRuleEditorInit>();
   const rows = useFieldRows();
   const [error, setError] = useState<string>();
   const [applying, setApplying] = useState(false);
 
   useEffect(() => {
-    messenger.sendRequest(DmnRuleInitRequest, HOST_EXTENSION).then(setRuleData);
+    messenger.sendRequest(DmnRuleEditorInitRequest, HOST_EXTENSION).then(setRuleData);
   }, [messenger]);
   const takenFieldIds = useMemo(() => new Set([...chosenIds(rows.inputs), ...chosenIds(rows.outputs)]), [rows.inputs, rows.outputs]);
 
   if (!ruleData) {
     return <Loading />;
   }
-  const skip = () => messenger.sendNotification(DmnRuleSkipNotification, HOST_EXTENSION);
+  const skip = () => messenger.sendNotification(DmnRuleEditorSkipNotification, HOST_EXTENSION);
   if (ruleData.fields.length === 0) {
     return <NoDataClasses model={ruleData.model} onSkip={skip} />;
   }
@@ -85,7 +85,7 @@ export const DmnRulePage = ({ messenger }: { messenger: Messenger }) => {
   const apply = async () => {
     setApplying(true);
     try {
-      const result = await messenger.sendRequest(DmnRuleApplyRequest, HOST_EXTENSION, { inputs: inputIds, outputs: outputIds });
+      const result = await messenger.sendRequest(DmnRuleEditorApplyRequest, HOST_EXTENSION, { inputs: inputIds, outputs: outputIds });
       setError(result.error);
     } finally {
       setApplying(false);

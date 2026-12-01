@@ -6,7 +6,7 @@ export default defineConfig(() => ({
   plugins: [tailwindcss(), react()],
   build: {
     manifest: 'build.manifest.json',
-    outDir: '../../extension/dist/webviews/dmn-rule',
+    outDir: '../../extension/dist/webviews/dmn-rule-editor',
     chunkSizeWarningLimit: 5000
   },
   server: {

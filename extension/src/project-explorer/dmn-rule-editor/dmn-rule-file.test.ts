@@ -1,14 +1,9 @@
 import { expect, test } from 'vitest';
-import { dmnRuleName, dmnRuleTemplate, isValidDmnRuleName } from './dmn-rule-file';
+import { dmnRuleName, dmnRuleTemplate } from './dmn-rule-file';
 
 test('dmnRuleName: the typed name without spaces around it and without the extension of the file', () => {
   expect(dmnRuleName('  member-discount ')).toBe('member-discount');
   expect(dmnRuleName('member-discount.DMN')).toBe('member-discount');
-});
-
-test('isValidDmnRuleName: letters, digits, "-", "_" and ".", the first of them a letter or a digit', () => {
-  expect(['member-discount', 'invoice_approval.v2', '2026-pricing'].every(isValidDmnRuleName)).toBe(true);
-  expect(['-discount', '_discount', 'member discount', 'rabatt/kunde', 'räbatt', ''].some(isValidDmnRuleName)).toBe(false);
 });
 
 test('dmnRuleTemplate: a model named like the rule, with one input, one output and a placeholder rule', () => {

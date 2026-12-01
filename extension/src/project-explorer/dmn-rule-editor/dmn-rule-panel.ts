@@ -9,11 +9,11 @@ import { type DmnField, generateDmn } from './dmn-generator';
 import { dmnTypeOf } from './dmn-type';
 import { toFeelName } from './feel-name';
 import {
-  DmnRuleApplyRequest,
-  type DmnRuleApplyResult,
-  DmnRuleInitRequest,
-  type DmnRuleSelection,
-  DmnRuleSkipNotification
+  DmnRuleEditorApplyRequest,
+  type DmnRuleEditorApplyResult,
+  DmnRuleEditorInitRequest,
+  type DmnRuleEditorSelection,
+  DmnRuleEditorSkipNotification
 } from './protocol';
 
 export type DmnRule = { model: string; uri: Uri; projectDirectories: string[] };
@@ -39,7 +39,7 @@ const duplicateName = (chosen: ChosenField[]) => {
 
 const selectionProblem = (inputs: ChosenField[], outputs: ChosenField[]) => {
   if (inputs.length === 0 || outputs.length === 0) {
-    return l10n.t('Choose at least one input and one output field.');
+    return l10n.t('No items selected. Please select at least one item.');
   }
   const duplicateInput = duplicateName(inputs);
   if (duplicateInput) {
@@ -60,7 +60,11 @@ const labels = (chosen: ChosenField[]) => chosen.map(({ label }) => label).join(
 const ruleDescription = (inputs: ChosenField[], outputs: ChosenField[]) =>
   `Created with New DMN Rule. Inputs: ${labels(inputs)}. Outputs: ${labels(outputs)}.`;
 
-const applySelection = async (rule: DmnRule, dataClasses: DataClass[], selection: DmnRuleSelection): Promise<DmnRuleApplyResult> => {
+const applySelection = async (
+  rule: DmnRule,
+  dataClasses: DataClass[],
+  selection: DmnRuleEditorSelection
+): Promise<DmnRuleEditorApplyResult> => {
   const inputs = chosenFields(selection.inputs, dataClasses);
   const outputs = chosenFields(selection.outputs, dataClasses);
   const problem = selectionProblem(inputs, outputs);
@@ -78,15 +82,15 @@ const applySelection = async (rule: DmnRule, dataClasses: DataClass[], selection
 };
 
 export const openDmnRulePanel = (context: ExtensionContext, rule: DmnRule) => {
-  const panel = window.createWebviewPanel('ivy.dmnRule', l10n.t('DMN Rule {0}', rule.model), ViewColumn.Active, {
+  const panel = window.createWebviewPanel('ivy.dmnRuleEditor', l10n.t('DMN Rule {0}', rule.model), ViewColumn.Active, {
     enableScripts: true,
     retainContextWhenHidden: true
   });
   const dataClasses = readDataClasses(rule.projectDirectories, message => extensionLogOutputChannel.warn(message));
   const messenger = new Messenger();
   messenger.registerWebviewPanel(panel);
-  messenger.onRequest(DmnRuleInitRequest, async () => ({ model: rule.model, fields: ruleFields(await dataClasses) }));
-  messenger.onRequest(DmnRuleApplyRequest, async (selection: DmnRuleSelection) => {
+  messenger.onRequest(DmnRuleEditorInitRequest, async () => ({ model: rule.model, fields: ruleFields(await dataClasses) }));
+  messenger.onRequest(DmnRuleEditorApplyRequest, async (selection: DmnRuleEditorSelection) => {
     const result = await applySelection(rule, await dataClasses, selection);
     if (!result.error) {
       // closed after the answer is sent
@@ -94,7 +98,7 @@ export const openDmnRulePanel = (context: ExtensionContext, rule: DmnRule) => {
     }
     return result;
   });
-  messenger.onNotification(DmnRuleSkipNotification, () => panel.dispose());
+  messenger.onNotification(DmnRuleEditorSkipNotification, () => panel.dispose());
   panel.onDidDispose(() => executeCommand('vscode.open', rule.uri));
-  panel.webview.html = createWebViewContent(context, panel.webview, 'dmn-rule');
+  panel.webview.html = createWebViewContent(context, panel.webview, 'dmn-rule-editor');
 };

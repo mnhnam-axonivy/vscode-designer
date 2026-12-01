@@ -1,9 +1,9 @@
 import { getVscodeLanguage } from '@axonivy/vscode-webview-common';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import deTranslation from './translation/dmn-rule/de.json';
-import enTranslation from './translation/dmn-rule/en.json';
-import jaTranslation from './translation/dmn-rule/ja.json';
+import deTranslation from './translation/dmn-rule-editor/de.json';
+import enTranslation from './translation/dmn-rule-editor/en.json';
+import jaTranslation from './translation/dmn-rule-editor/ja.json';
 
 export const initTranslation = () => {
   if (i18n.isInitializing || i18n.isInitialized) return;
@@ -12,12 +12,12 @@ export const initTranslation = () => {
     lng: getVscodeLanguage(),
     supportedLngs: ['de', 'en', 'ja'],
     fallbackLng: 'en',
-    ns: ['dmn-rule'],
-    defaultNS: 'dmn-rule',
+    ns: ['dmn-rule-editor'],
+    defaultNS: 'dmn-rule-editor',
     resources: {
-      de: { 'dmn-rule': deTranslation },
-      en: { 'dmn-rule': enTranslation },
-      ja: { 'dmn-rule': jaTranslation }
+      de: { 'dmn-rule-editor': deTranslation },
+      en: { 'dmn-rule-editor': enTranslation },
+      ja: { 'dmn-rule-editor': jaTranslation }
     }
   });
 };

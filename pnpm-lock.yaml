@@ -335,7 +335,7 @@ importers:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
 
-  webviews/dmn-rule:
+  webviews/dmn-rule-editor:
     dependencies:
       '@axonivy/ui-components':
         specifier: next-14.0.3

@@ -11,7 +11,8 @@ import {
   MultiStepInvalidStateError,
   type ProjectSelection
 } from '../utils/multi-step-input';
-import { DMN_EXTENSION, DMN_FOLDER, dmnRuleName, dmnRuleTemplate, isValidDmnRuleName } from './dmn-rule-file';
+import { validateProjectArtifactId } from '../utils/util';
+import { DMN_EXTENSION, DMN_FOLDER, dmnRuleName, dmnRuleTemplate } from './dmn-rule-file';
 import { openDmnRulePanel } from './dmn-rule-panel';
 import { projectDirectoriesWithRequired } from './project-directories';
 
@@ -55,10 +56,9 @@ const nameValidator =
   (state: NewDmnRuleState, projectDirectories: ProjectDirectories): NameValidator =>
   async typedName => {
     const name = dmnRuleName(typedName);
-    if (!isValidDmnRuleName(name)) {
-      return l10n.t(
-        'Only letters, digits, "-", "_" and "." are allowed -- Must start with a letter or digit -- No spaces -- Cannot be empty'
-      );
+    const invalidName = validateProjectArtifactId(name);
+    if (invalidName) {
+      return invalidName;
     }
     const existing = state.project ? await findExistingRule(await projectDirectories(state.project.path), name) : undefined;
     if (existing) {

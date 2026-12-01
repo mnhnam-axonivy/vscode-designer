@@ -1,6 +1,6 @@
 import path from 'path';
+import type { ExtensionContext } from 'vscode';
 import { l10n, RelativePattern, Uri, workspace } from 'vscode';
-import { executeCommand } from '../../base/commands';
 import { logErrorMessage } from '../../base/logging-util';
 import { type AddCommandSelectionContext } from '../ivy-project-explorer';
 import {
@@ -13,6 +13,7 @@ import {
 } from '../utils/multi-step-input';
 import { validateProjectArtifactId } from '../utils/util';
 import { DMN_EXTENSION, DMN_FOLDER, dmnRuleName, dmnRuleTemplate } from './dmn-rule-file';
+import { openDmnRulePanel } from './dmn-rule-panel';
 import { projectDirectoriesWithRequired } from './project-directories';
 
 interface NewDmnRuleState extends MSStateBase {
@@ -146,11 +147,12 @@ const createDmnRuleFile = async (projectPath: string, name: string) => {
   return dmnFile;
 };
 
-export const addNewDmnRule = async (selectionContext: AddCommandSelectionContext) => {
-  const rule = await askForDmnRule(selectionContext, cachedProjectDirectories());
+export const addNewDmnRule = async (context: ExtensionContext, selectionContext: AddCommandSelectionContext) => {
+  const projectDirectories = cachedProjectDirectories();
+  const rule = await askForDmnRule(selectionContext, projectDirectories);
   if (!rule) {
     return;
   }
   const uri = await createDmnRuleFile(rule.projectPath, rule.name);
-  await executeCommand('vscode.open', uri);
+  openDmnRulePanel(context, { model: rule.name, uri, projectDirectories: await projectDirectories(rule.projectPath) });
 };

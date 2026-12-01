@@ -195,7 +195,7 @@ export class IvyProjectExplorer {
     if (!addCommandContext) {
       return;
     }
-    await addNewDmnRule(addCommandContext);
+    await addNewDmnRule(this.context, addCommandContext);
   }
 
   private async importBpmnProcess(selection: TreeSelection) {

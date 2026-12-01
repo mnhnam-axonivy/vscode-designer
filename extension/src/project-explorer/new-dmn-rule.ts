@@ -3,6 +3,7 @@ import path from 'path';
 import type { ExtensionContext } from 'vscode';
 import { l10n, Uri, workspace } from 'vscode';
 import { logErrorMessage } from '../base/logging-util';
+import { generateDmn } from '../editors/dmn-rule-editor/dmn-generator';
 import { openDmnRulePanel } from '../editors/dmn-rule-editor/dmn-rule-panel';
 import { type AddCommandSelectionContext } from './ivy-project-explorer';
 import {
@@ -99,11 +100,15 @@ export const addNewDmnRule = async (selectionContext: AddCommandSelectionContext
   }
 
   if (newDmnRuleData.name !== undefined && newDmnRuleData.project !== undefined) {
-    const templateUri = Uri.joinPath(context.extensionUri, 'assets', 'dmn-rule.dmn.template');
-    const template = new TextDecoder().decode(await workspace.fs.readFile(templateUri));
+    const template = generateDmn({
+      model: newDmnRuleData.name,
+      inputs: [{ dataClass: '', name: 'input', type: 'string' }],
+      outputs: [{ dataClass: '', name: 'output', type: 'string' }],
+      description: 'Rename the input and the output, then add your rules.'
+    });
     const dmnRule = dmnRuleUri(newDmnRuleData.project.path, newDmnRuleData.name);
     await workspace.fs.createDirectory(Uri.joinPath(Uri.file(newDmnRuleData.project.path), DMN_FOLDER));
-    await workspace.fs.writeFile(dmnRule, new TextEncoder().encode(template.replaceAll('{{name}}', newDmnRuleData.name)));
+    await workspace.fs.writeFile(dmnRule, new TextEncoder().encode(template));
     openDmnRulePanel(context, newDmnRuleData.name, dmnRule, newDmnRuleData.project.path);
   } else {
     throw new MultiStepInvalidStateError(

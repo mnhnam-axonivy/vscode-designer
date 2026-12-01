@@ -31,7 +31,7 @@ test('Skip keeps the DMN Rule template', async ({ wsPage }) => {
 
   const dmnEditor = new TextEditor(wsPage, `${ruleName}.dmn`);
   await dmnEditor.expectTabActive();
-  await expect(dmnEditor.content).toContainText('<inputData id="_input" name="input">');
+  await expect(dmnEditor.content).toContainText('<inputData id="_input_1" name="input">');
   await expect(dmnEditor.content).toContainText('<decision id="_decision" name="output">');
 });
 

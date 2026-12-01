@@ -1,7 +1,7 @@
+import { XMLBuilder } from 'fast-xml-parser';
 import { isAsciiLetterOrDigit } from './characters';
 import type { DmnType } from './dmn-type';
 import { toFeelName } from './feel-name';
-import { XmlWriter } from './xml-writer';
 
 export type DmnField = { name: string; type: DmnType };
 
@@ -100,139 +100,112 @@ export const normalizeSpec = (spec: DmnSpec): DmnSpec => {
   return { modelName, inputs, outputs, description: spec.description?.trim() || undefined };
 };
 
-type DmnDocument = { xml: XmlWriter; ids: UniqueIds; spec: DmnSpec; decision: string; resultType: string };
+// one element per line, indented; an element without content is written as <element/>
+const xmlBuilder = new XMLBuilder({ ignoreAttributes: false, format: true, suppressEmptyNode: true, suppressBooleanAttributes: false });
 
-const writeDefinitions = ({ xml, ids, spec }: DmnDocument) => {
-  xml.open('definitions', {
-    xmlns: DMN_NAMESPACE,
-    'xmlns:dmndi': DMNDI_NAMESPACE,
-    'xmlns:dc': DC_NAMESPACE,
-    'xmlns:di': DI_NAMESPACE,
-    id: ids.of('definitions', spec.modelName),
-    name: spec.modelName,
-    namespace: MODEL_NAMESPACE_PREFIX + xmlId('', spec.modelName).substring(1),
-    expressionLanguage: FEEL_NAMESPACE,
-    typeLanguage: FEEL_NAMESPACE,
-    exporter: EXPORTER
-  });
-  if (spec.description) {
-    xml.text('description', spec.description);
+/** The attributes of an element for XMLBuilder: their names start with @_. */
+const attributes = (values: Record<string, string | number | boolean>) =>
+  Object.fromEntries(Object.entries(values).map(([name, value]) => [`@_${name}`, value]));
+
+type DmnDocument = { ids: UniqueIds; spec: DmnSpec; decision: string; resultType: string };
+
+const resultTypeElement = ({ ids, spec, resultType }: DmnDocument) => ({
+  ...attributes({ id: ids.of('type', resultType), name: resultType, isCollection: false }),
+  itemComponent: spec.outputs.map(output => ({
+    ...attributes({ id: ids.of('type', `${resultType}_${output.name}`), name: output.name, isCollection: false }),
+    typeRef: output.type
+  }))
+});
+
+const inputDataElements = ({ ids, spec }: DmnDocument) =>
+  spec.inputs.map(input => ({
+    ...attributes({ id: ids.of('input', input.name), name: input.name }),
+    variable: attributes({ id: ids.of('input_var', input.name), name: input.name, typeRef: input.type })
+  }));
+
+const inputColumn = ({ ids }: DmnDocument, input: DmnField, columnNumber: number) => ({
+  ...attributes({ id: ids.of('table_input', String(columnNumber)), label: input.name }),
+  inputExpression: {
+    ...attributes({ id: ids.of('table_input_expression', String(columnNumber)), typeRef: input.type }),
+    text: input.name
   }
-};
+});
 
-const writeResultType = ({ xml, ids, spec, resultType }: DmnDocument) => {
-  if (onlyOutput(spec)) {
-    return;
-  }
-  xml.open('itemDefinition', { id: ids.of('type', resultType), name: resultType, isCollection: false });
-  for (const output of spec.outputs) {
-    xml.open('itemComponent', { id: ids.of('type', `${resultType}_${output.name}`), name: output.name, isCollection: false });
-    xml.text('typeRef', output.type);
-    xml.close('itemComponent');
-  }
-  xml.close('itemDefinition');
-};
-
-const writeInputs = ({ xml, ids, spec }: DmnDocument) => {
-  for (const input of spec.inputs) {
-    xml.open('inputData', { id: ids.of('input', input.name), name: input.name });
-    xml.empty('variable', { id: ids.of('input_var', input.name), name: input.name, typeRef: input.type });
-    xml.close('inputData');
-  }
-};
-
-const writeInputColumn = ({ xml, ids }: DmnDocument, input: DmnField, columnNumber: number) => {
-  xml.open('input', { id: ids.of('table_input', String(columnNumber)), label: input.name });
-  xml.open('inputExpression', { id: ids.of('table_input_expression', String(columnNumber)), typeRef: input.type });
-  xml.text('text', input.name);
-  xml.close('inputExpression');
-  xml.close('input');
-};
-
-const writeOutputColumn = ({ xml, ids, spec }: DmnDocument, output: DmnField) => {
+const outputColumn = ({ ids, spec }: DmnDocument, output: DmnField) => {
   const id = ids.of('table_output', output.name);
-  if (onlyOutput(spec)) {
-    // a single output gets its type from the decision: the validator flags a typeRef here
-    xml.empty('output', { id, label: output.name });
-  } else {
-    xml.empty('output', { id, name: output.name, typeRef: output.type });
-  }
+  // a single output gets its type from the decision: the validator flags a typeRef here
+  return attributes(onlyOutput(spec) ? { id, label: output.name } : { id, name: output.name, typeRef: output.type });
 };
 
-const writePlaceholderRule = ({ xml, ids, spec }: DmnDocument) => {
-  xml.open('rule', { id: ids.of('rule', '1') });
-  spec.inputs.forEach((_, index) => {
-    xml.open('inputEntry', { id: ids.of('rule_1_input', String(index + 1)) });
-    xml.text('text', '-');
-    xml.close('inputEntry');
-  });
-  for (const output of spec.outputs) {
-    xml.open('outputEntry', { id: ids.of('rule_1_output', output.name) });
-    xml.text('text', PLACEHOLDERS[output.type]);
-    xml.close('outputEntry');
-  }
-  xml.open('annotationEntry');
-  xml.text('text', 'Placeholder: matches everything. Add your rules above this one.');
-  xml.close('annotationEntry');
-  xml.close('rule');
+const placeholderRule = ({ ids, spec }: DmnDocument) => ({
+  ...attributes({ id: ids.of('rule', '1') }),
+  inputEntry: spec.inputs.map((_, index) => ({ ...attributes({ id: ids.of('rule_1_input', String(index + 1)) }), text: '-' })),
+  outputEntry: spec.outputs.map(output => ({
+    ...attributes({ id: ids.of('rule_1_output', output.name) }),
+    text: PLACEHOLDERS[output.type]
+  })),
+  annotationEntry: { text: 'Placeholder: matches everything. Add your rules above this one.' }
+});
+
+const decisionTableElement = (document: DmnDocument) => {
+  const { ids, spec, decision } = document;
+  return {
+    ...attributes({ id: ids.of('table', decision), hitPolicy: 'FIRST' }),
+    input: spec.inputs.map((input, index) => inputColumn(document, input, index + 1)),
+    output: spec.outputs.map(output => outputColumn(document, output)),
+    annotation: attributes({ name: 'Description' }),
+    rule: placeholderRule(document)
+  };
 };
 
-const writeDecisionTable = (document: DmnDocument) => {
-  const { xml, ids, spec, decision } = document;
-  xml.open('decisionTable', { id: ids.of('table', decision), hitPolicy: 'FIRST' });
-  spec.inputs.forEach((input, index) => writeInputColumn(document, input, index + 1));
-  spec.outputs.forEach(output => writeOutputColumn(document, output));
-  xml.empty('annotation', { name: 'Description' });
-  writePlaceholderRule(document);
-  xml.close('decisionTable');
+const decisionElement = (document: DmnDocument) => {
+  const { ids, spec, decision, resultType } = document;
+  return {
+    ...attributes({ id: ids.of('decision', decision), name: decision }),
+    variable: attributes({ id: ids.of('decision_var', decision), name: decision, typeRef: resultType }),
+    informationRequirement: spec.inputs.map(input => ({
+      ...attributes({ id: ids.of('requirement', input.name) }),
+      requiredInput: attributes({ href: `#${ids.of('input', input.name)}` })
+    })),
+    decisionTable: decisionTableElement(document)
+  };
 };
 
-const writeDecision = (document: DmnDocument) => {
-  const { xml, ids, spec, decision, resultType } = document;
-  xml.open('decision', { id: ids.of('decision', decision), name: decision });
-  xml.empty('variable', { id: ids.of('decision_var', decision), name: decision, typeRef: resultType });
-  for (const input of spec.inputs) {
-    xml.open('informationRequirement', { id: ids.of('requirement', input.name) });
-    xml.empty('requiredInput', { href: `#${ids.of('input', input.name)}` });
-    xml.close('informationRequirement');
-  }
-  writeDecisionTable(document);
-  xml.close('decision');
-};
+const shape = ({ ids }: DmnDocument, elementId: string, x: number, y: number) => ({
+  ...attributes({ id: ids.of('shape', elementId), dmnElementRef: elementId, isCollapsed: false, isListedInputData: false }),
+  'dc:Bounds': attributes({ x, y, width: NODE_WIDTH, height: NODE_HEIGHT })
+});
 
-const writeShape = ({ xml, ids }: DmnDocument, elementId: string, x: number, y: number) => {
-  xml.open('dmndi:DMNShape', { id: ids.of('shape', elementId), dmnElementRef: elementId, isCollapsed: false, isListedInputData: false });
-  xml.empty('dc:Bounds', { x, y, width: NODE_WIDTH, height: NODE_HEIGHT });
-  xml.close('dmndi:DMNShape');
-};
-
-const writeInputEdge = ({ xml, ids, decision }: DmnDocument, input: DmnField, inputX: number, decisionX: number) => {
-  xml.open('dmndi:DMNEdge', {
+const inputEdge = ({ ids, decision }: DmnDocument, input: DmnField, inputX: number, decisionX: number) => ({
+  ...attributes({
     id: ids.of('edge', input.name),
     dmnElementRef: ids.of('requirement', input.name),
     sourceElement: ids.of('shape', ids.of('input', input.name)),
     targetElement: ids.of('shape', ids.of('decision', decision))
-  });
-  xml.empty('di:waypoint', { x: inputX + NODE_WIDTH / 2, y: INPUT_Y });
-  xml.empty('di:waypoint', { x: decisionX + NODE_WIDTH / 2, y: DECISION_Y + NODE_HEIGHT });
-  xml.close('dmndi:DMNEdge');
-};
+  }),
+  'di:waypoint': [
+    attributes({ x: inputX + NODE_WIDTH / 2, y: INPUT_Y }),
+    attributes({ x: decisionX + NODE_WIDTH / 2, y: DECISION_Y + NODE_HEIGHT })
+  ]
+});
 
-const writeDiagram = (document: DmnDocument) => {
-  const { xml, ids, spec, decision } = document;
+/** The decision above its inputs, the inputs in a row, each joined to the decision. */
+const diagramElement = (document: DmnDocument) => {
+  const { ids, spec, decision } = document;
   const inputCount = spec.inputs.length;
   const inputsWidth = inputCount * NODE_WIDTH + (inputCount - 1) * NODE_GAP;
   const decisionX = MARGIN + Math.trunc((inputsWidth - NODE_WIDTH) / 2);
-  xml.open('dmndi:DMNDI');
-  xml.open('dmndi:DMNDiagram', { id: ids.of('diagram', spec.modelName), name: 'Default DRD', useAlternativeInputDataShape: false });
-  writeShape(document, ids.of('decision', decision), decisionX, DECISION_Y);
-  spec.inputs.forEach((input, index) => {
-    const inputX = MARGIN + index * (NODE_WIDTH + NODE_GAP);
-    writeShape(document, ids.of('input', input.name), inputX, INPUT_Y);
-    writeInputEdge(document, input, inputX, decisionX);
-  });
-  xml.close('dmndi:DMNDiagram');
-  xml.close('dmndi:DMNDI');
+  const inputX = (index: number) => MARGIN + index * (NODE_WIDTH + NODE_GAP);
+  return {
+    'dmndi:DMNDiagram': {
+      ...attributes({ id: ids.of('diagram', spec.modelName), name: 'Default DRD', useAlternativeInputDataShape: false }),
+      'dmndi:DMNShape': [
+        shape(document, ids.of('decision', decision), decisionX, DECISION_Y),
+        ...spec.inputs.map((input, index) => shape(document, ids.of('input', input.name), inputX(index), INPUT_Y))
+      ],
+      'dmndi:DMNEdge': spec.inputs.map((input, index) => inputEdge(document, input, inputX(index), decisionX))
+    }
+  };
 };
 
 const resultTypeOf = (spec: DmnSpec, decision: string) => onlyOutput(spec)?.type ?? `t${capitalize(decision)}`;
@@ -240,14 +213,25 @@ const resultTypeOf = (spec: DmnSpec, decision: string) => onlyOutput(spec)?.type
 export const generateDmn = (rawSpec: DmnSpec) => {
   const spec = normalizeSpec(rawSpec);
   const decision = decisionName(spec);
-  const document: DmnDocument = { xml: new XmlWriter(), ids: new UniqueIds(), spec, decision, resultType: resultTypeOf(spec, decision) };
-
-  document.xml.line('<?xml version="1.0" encoding="UTF-8"?>');
-  writeDefinitions(document);
-  writeResultType(document);
-  writeInputs(document);
-  writeDecision(document);
-  writeDiagram(document);
-  document.xml.close('definitions');
-  return document.xml.toString();
+  const document: DmnDocument = { ids: new UniqueIds(), spec, decision, resultType: resultTypeOf(spec, decision) };
+  const definitions = {
+    ...attributes({
+      xmlns: DMN_NAMESPACE,
+      'xmlns:dmndi': DMNDI_NAMESPACE,
+      'xmlns:dc': DC_NAMESPACE,
+      'xmlns:di': DI_NAMESPACE,
+      id: document.ids.of('definitions', spec.modelName),
+      name: spec.modelName,
+      namespace: MODEL_NAMESPACE_PREFIX + xmlId('', spec.modelName).substring(1),
+      expressionLanguage: FEEL_NAMESPACE,
+      typeLanguage: FEEL_NAMESPACE,
+      exporter: EXPORTER
+    }),
+    ...(spec.description ? { description: spec.description } : {}),
+    ...(onlyOutput(spec) ? {} : { itemDefinition: resultTypeElement(document) }),
+    inputData: inputDataElements(document),
+    decision: decisionElement(document),
+    'dmndi:DMNDI': diagramElement(document)
+  };
+  return xmlBuilder.build({ '?xml': attributes({ version: '1.0', encoding: 'UTF-8' }), definitions }) as string;
 };

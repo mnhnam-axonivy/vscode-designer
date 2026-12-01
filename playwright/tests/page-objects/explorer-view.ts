@@ -196,6 +196,13 @@ export class FileExplorer extends ExplorerView {
     await expect(this.wsPage.quickInputBox.getByRole('textbox')).toHaveValue(defaultNamespaceExpected);
     await this.wsPage.provideUserInput(namespace);
   }
+
+  async addDmnRule(name: string) {
+    await this.selectNode('config');
+    await this.wsPage.executeCommand('Axon Ivy: New DMN Rule');
+    await this.wsPage.provideUserInput('prebuiltProject');
+    await this.wsPage.provideUserInput(name);
+  }
 }
 
 export class ProjectExplorerView extends ExplorerView {

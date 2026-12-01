@@ -61,10 +61,7 @@ const nameValidator =
     }
     const existing = state.project ? await findExistingRule(await projectDirectories(state.project.path), name) : undefined;
     if (existing) {
-      return l10n.t(
-        'A DMN rule with this name already exists: {0}. Choose another name: rules are found by their names.',
-        workspace.asRelativePath(existing)
-      );
+      return l10n.t('A DMN rule with this name already exists: {0}', workspace.asRelativePath(existing));
     }
     return undefined;
   };
@@ -94,9 +91,7 @@ const nameStep =
     state.name = await input.showTextInput({
       title: state.dialogTitle,
       titleSuffix: l10n.t('Choose name'),
-      placeholder: l10n.t(
-        'Enter the name of the rule, e.g. member-discount. It is the name of the model and of its file in the folder dmn.'
-      ),
+      placeholder: l10n.t('Enter a rule name, e.g. member-discount'),
       currentStep: state.currentStep,
       totalSteps: state.totalSteps,
       value: state.name,

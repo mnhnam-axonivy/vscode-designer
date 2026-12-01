@@ -1,8 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+import type { ExtensionContext } from 'vscode';
 import { l10n, Uri, workspace } from 'vscode';
-import { executeCommand } from '../base/commands';
 import { logErrorMessage } from '../base/logging-util';
+import { openDmnRulePanel } from '../editors/dmn-rule-editor/dmn-rule-panel';
 import { type AddCommandSelectionContext } from './ivy-project-explorer';
 import {
   type InputStep,
@@ -22,7 +23,7 @@ interface NewDmnRuleState extends MSStateBase {
 
 const DMN_FOLDER = 'dmn';
 
-export const addNewDmnRule = async (selectionContext: AddCommandSelectionContext, extensionUri: Uri) => {
+export const addNewDmnRule = async (selectionContext: AddCommandSelectionContext, context: ExtensionContext) => {
   const dmnRuleUri = (projectPath: string, name: string) => Uri.joinPath(Uri.file(projectPath), DMN_FOLDER, `${name}.dmn`);
 
   const validateName = (typedName: string): string | undefined => {
@@ -98,12 +99,12 @@ export const addNewDmnRule = async (selectionContext: AddCommandSelectionContext
   }
 
   if (newDmnRuleData.name !== undefined && newDmnRuleData.project !== undefined) {
-    const templateUri = Uri.joinPath(extensionUri, 'assets', 'dmn-rule.dmn.template');
+    const templateUri = Uri.joinPath(context.extensionUri, 'assets', 'dmn-rule.dmn.template');
     const template = new TextDecoder().decode(await workspace.fs.readFile(templateUri));
     const dmnRule = dmnRuleUri(newDmnRuleData.project.path, newDmnRuleData.name);
     await workspace.fs.createDirectory(Uri.joinPath(Uri.file(newDmnRuleData.project.path), DMN_FOLDER));
     await workspace.fs.writeFile(dmnRule, new TextEncoder().encode(template.replaceAll('{{name}}', newDmnRuleData.name)));
-    await executeCommand('vscode.open', dmnRule);
+    openDmnRulePanel(context, newDmnRuleData.name, dmnRule, newDmnRuleData.project.path);
   } else {
     throw new MultiStepInvalidStateError(
       'DMN rule creation failed due to corrupted input state. name or project selection is undefined. Current input state: ' +

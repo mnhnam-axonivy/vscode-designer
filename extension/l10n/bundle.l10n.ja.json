@@ -312,6 +312,7 @@
   "Add New DMN Rule": "新しい DMN ルールを追加",
   "Enter a rule name, e.g. member-discount": "ルール名を入力してください (例: member-discount)",
   "A DMN rule with this name already exists: {0}": "この名前の DMN ルールは既に存在します: {0}",
+  "DMN Rule {0}": "DMN ルール {0}",
   "Page": "ページ",
   "Project archive": "プロジェクトアーカイブ",
   "Project conversion cancelled by user.": "ユーザーによってプロジェクト変換がキャンセルされました。",

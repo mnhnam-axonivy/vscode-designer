@@ -39,6 +39,23 @@ export interface Entry {
 const IVY_PROJECT_CONTEXT_VALUE = 'ivyProject';
 const IVY_PROJECT_REQUIRES_CONVERSION_CONTEXT_VALUE = 'requiresConversion';
 
+export const getTransitiveDependencyIds = (project: ProjectBean, projectsById: Map<string, ProjectBean>) => {
+  const dependencyIds = new Set<string>();
+  const addDependencyAndTransitives = (dependencyId: string) => {
+    if (dependencyIds.has(dependencyId)) {
+      return;
+    }
+    dependencyIds.add(dependencyId);
+    projectsById.get(dependencyId)?.dependencies?.forEach(dependency => {
+      addDependencyAndTransitives(dependency.id);
+    });
+  };
+  project.dependencies.forEach(dependency => {
+    addDependencyAndTransitives(dependency.id);
+  });
+  return dependencyIds;
+};
+
 export class IvyProjectTreeDataProvider implements TreeDataProvider<Entry> {
   private engineProjects?: Promise<ProjectBean[]>;
   private engineIarProjects?: Promise<ProjectBean[]>;
@@ -184,25 +201,8 @@ export class IvyProjectTreeDataProvider implements TreeDataProvider<Entry> {
       return [];
     }
     const projectsById = new Map(engineProjects.map(project => [project.id.id, project]));
-    const dependencyIds = this.getTransitiveDependencyIds(workspaceProject, projectsById);
+    const dependencyIds = getTransitiveDependencyIds(workspaceProject, projectsById);
     return engineIarProjects.filter(project => dependencyIds.has(project.id.id));
-  }
-
-  private getTransitiveDependencyIds(project: ProjectBean, projectsById: Map<string, ProjectBean>) {
-    const dependencyIds = new Set<string>();
-    const addDependencyAndTransitives = (dependencyId: string) => {
-      if (dependencyIds.has(dependencyId)) {
-        return;
-      }
-      dependencyIds.add(dependencyId);
-      projectsById.get(dependencyId)?.dependencies?.forEach(dependency => {
-        addDependencyAndTransitives(dependency.id);
-      });
-    };
-    project.dependencies.forEach(dependency => {
-      addDependencyAndTransitives(dependency.id);
-    });
-    return dependencyIds;
   }
 
   private getIarContentChildren(parent: Entry): Entry[] {

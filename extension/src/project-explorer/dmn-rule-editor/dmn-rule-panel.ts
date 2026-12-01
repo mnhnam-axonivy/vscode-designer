@@ -5,9 +5,8 @@ import { executeCommand } from '../../base/commands';
 import { extensionLogOutputChannel } from '../../base/extension-output-channel';
 import { createWebViewContent } from '../../editors/webview-helper';
 import { type DataClass, fieldId, readDataClasses, ruleFields } from './dataclass-fields';
-import { type DmnField, generateDmn } from './dmn-generator';
+import { type ClassField, generateDmn, uniqueFieldNames } from './dmn-generator';
 import { dmnTypeOf } from './dmn-type';
-import { toFeelName } from './feel-name';
 import {
   DmnRuleEditorApplyRequest,
   type DmnRuleEditorApplyResult,
@@ -18,7 +17,7 @@ import {
 
 export type DmnRule = { model: string; uri: Uri; projectDirectories: string[] };
 
-type ChosenField = { label: string; field: DmnField };
+type ChosenField = { label: string; field: ClassField };
 
 const chosenFields = (fieldIds: string[], dataClasses: DataClass[]): ChosenField[] =>
   fieldIds.flatMap(id => {
@@ -26,31 +25,15 @@ const chosenFields = (fieldIds: string[], dataClasses: DataClass[]): ChosenField
       const field = dataClass.fields.find(candidate => id === fieldId(dataClass, candidate));
       const type = field ? dmnTypeOf(field.type) : undefined;
       if (field && type) {
-        return [{ label: `${dataClass.simpleName}.${field.name}`, field: { name: field.name, type } }];
+        return [{ label: `${dataClass.simpleName}.${field.name}`, field: { dataClass: dataClass.simpleName, name: field.name, type } }];
       }
     }
     return [];
   });
 
-const duplicateName = (chosen: ChosenField[]) => {
-  const names = chosen.map(({ field }) => toFeelName(field.name));
-  return names.find((name, index) => names.indexOf(name) !== index);
-};
-
 const selectionProblem = (inputs: ChosenField[], outputs: ChosenField[]) => {
   if (inputs.length === 0 || outputs.length === 0) {
     return l10n.t('No items selected. Please select at least one item.');
-  }
-  const duplicateInput = duplicateName(inputs);
-  if (duplicateInput) {
-    return l10n.t('Two chosen inputs are named "{0}". The inputs of a DMN rule need different names: choose other fields.', duplicateInput);
-  }
-  const duplicateOutput = duplicateName(outputs);
-  if (duplicateOutput) {
-    return l10n.t(
-      'Two chosen outputs are named "{0}". The outputs of a DMN rule need different names: choose other fields.',
-      duplicateOutput
-    );
   }
   return undefined;
 };
@@ -73,8 +56,8 @@ const applySelection = async (
   }
   const dmn = generateDmn({
     modelName: rule.model,
-    inputs: inputs.map(({ field }) => field),
-    outputs: outputs.map(({ field }) => field),
+    inputs: uniqueFieldNames(inputs.map(({ field }) => field)),
+    outputs: uniqueFieldNames(outputs.map(({ field }) => field)),
     description: ruleDescription(inputs, outputs)
   });
   await workspace.fs.writeFile(rule.uri, new TextEncoder().encode(dmn));

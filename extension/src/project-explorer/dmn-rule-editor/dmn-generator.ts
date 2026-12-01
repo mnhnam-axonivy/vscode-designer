@@ -47,6 +47,32 @@ const firstFreeName = (wanted: string, isTaken: (name: string) => boolean, separ
   return name;
 };
 
+/** A field chosen from a data class, e.g. name of Customer. */
+export type ClassField = DmnField & { dataClass: string };
+
+/**
+ * Fields are named like themselves. Fields that share a name are named after their data class too: name of Customer
+ * and name of Invoice become customerName and invoiceName. A name that is still taken gets a number.
+ */
+export const uniqueFieldNames = (fields: ClassField[]): DmnField[] => {
+  const counts = new Map<string, number>();
+  for (const field of fields) {
+    const name = toFeelName(field.name);
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  const isShared = (field: ClassField) => (counts.get(toFeelName(field.name)) ?? 0) > 1;
+  const taken = new Set(fields.filter(field => !isShared(field)).map(field => toFeelName(field.name)));
+  return fields.map(field => {
+    if (!isShared(field)) {
+      return { name: toFeelName(field.name), type: field.type };
+    }
+    const qualified = toFeelName(decapitalize(field.dataClass) + capitalize(field.name));
+    const name = firstFreeName(qualified, candidate => taken.has(candidate));
+    taken.add(name);
+    return { name, type: field.type };
+  });
+};
+
 /** Names that give the same id, e.g. of letters outside ASCII, get a number. */
 class UniqueIds {
   private readonly idsByName = new Map<string, string>();

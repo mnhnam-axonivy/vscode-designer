@@ -14,18 +14,24 @@ export type RuleField = {
   supported: boolean;
 };
 
-const NUMBER_TYPES = ['Number', 'Integer', 'Long', 'Short', 'Byte', 'Double', 'Float', 'BigDecimal', 'BigInteger'];
-const PRIMITIVE_NUMBER_TYPES = ['int', 'long', 'short', 'byte', 'double', 'float'];
+const withPackage = (javaPackage: string, names: string[]) => names.flatMap(name => [name, `${javaPackage}.${name}`]);
+
+const STRING_TYPES = withPackage('java.lang', ['String']);
+const BOOLEAN_TYPES = [...withPackage('java.lang', ['Boolean']), 'boolean'];
+const NUMBER_TYPES = [
+  ...withPackage('java.lang', ['Number', 'Integer', 'Long', 'Short', 'Byte', 'Double', 'Float']),
+  ...withPackage('java.math', ['BigDecimal', 'BigInteger']),
+  ...['int', 'long', 'short', 'byte', 'double', 'float']
+];
 
 export const dmnTypeOf = (fieldType: string): DmnType | undefined => {
-  const type = fieldType.replace(/^java\.(lang|math)\./, '');
-  if (type === 'String') {
+  if (STRING_TYPES.includes(fieldType)) {
     return 'string';
   }
-  if (type === 'Boolean' || type === 'boolean') {
+  if (BOOLEAN_TYPES.includes(fieldType)) {
     return 'boolean';
   }
-  if (NUMBER_TYPES.includes(type) || PRIMITIVE_NUMBER_TYPES.includes(type)) {
+  if (NUMBER_TYPES.includes(fieldType)) {
     return 'number';
   }
   return undefined;

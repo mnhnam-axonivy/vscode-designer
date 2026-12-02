@@ -1,0 +1,16 @@
+{
+  "create": "Entscheidungstabelle erstellen",
+  "error": "Ein Fehler ist aufgetreten: {{- error}}",
+  "inputs": "Eingaben",
+  "inputsHelp": "Die Felder, die die Entscheidung liest.",
+  "intro": "Wählen Sie Felder Ihrer Datenklassen: Jedes wird zu einer Eingabe oder Ausgabe der Entscheidungstabelle. Wählbar sind Felder der Typen String, Number und Boolean; ein Feld eines anderen Typs ist mit „(nicht unterstützter Typ)“ markiert.",
+  "noDataClasses": "In diesem Projekt und in seinen Projektabhängigkeiten wurde keine Datenklasse gefunden. Überspringen Sie diesen Schritt und legen Sie die Eingaben und Ausgaben im DMN-Editor fest.",
+  "noFieldFound": "Kein Feld gefunden",
+  "outputs": "Ausgaben",
+  "outputsHelp": "Die Felder, die die Entscheidung füllt.",
+  "remove": "Entfernen",
+  "searchPlaceholder": "Feld einer Datenklasse suchen, z. B. Customer segment",
+  "skip": "Überspringen, Standardtabelle behalten",
+  "title": "Eingaben und Ausgaben von {{model}}",
+  "unsupportedType": "(nicht unterstützter Typ)"
+}

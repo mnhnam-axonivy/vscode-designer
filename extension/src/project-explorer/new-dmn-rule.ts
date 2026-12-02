@@ -3,7 +3,7 @@ import path from 'path';
 import { l10n, Uri, workspace } from 'vscode';
 import { executeCommand } from '../base/commands';
 import { logErrorMessage } from '../base/logging-util';
-import { generateDmn } from '../editors/dmn-rule-editor/dmn/dmn-generator';
+import { generateTemplate } from '../editors/dmn-rule-editor/dmn/dmn-generator';
 import { type AddCommandSelectionContext } from './ivy-project-explorer';
 import {
   type InputStep,
@@ -107,12 +107,7 @@ export const addNewDmnRule = async (selectionContext: AddCommandSelectionContext
   }
 
   if (newDmnRuleData.name !== undefined && newDmnRuleData.project !== undefined) {
-    const template = generateDmn({
-      model: newDmnRuleData.name,
-      inputs: [{ dataClass: '', name: 'input', type: 'string' }],
-      outputs: [{ dataClass: '', name: 'output', type: 'string' }],
-      description: 'Rename the input and the output, then add your rules.'
-    });
+    const template = generateTemplate(newDmnRuleData.name);
     const dmnRule = dmnRuleUri(newDmnRuleData.project.path, newDmnRuleData.name);
     await workspace.fs.createDirectory(Uri.joinPath(Uri.file(newDmnRuleData.project.path), DMN_FOLDER));
     await workspace.fs.writeFile(dmnRule, new TextEncoder().encode(template));

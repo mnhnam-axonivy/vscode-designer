@@ -39,6 +39,7 @@ export const ANNOTATION_COLUMN = 'Description';
 
 /** Element ids only have to be unique in the file. The diagram refers to the elements by them. */
 export const DECISION_ID = '_decision';
+export const typeId = (index: number) => `_type_${index + 1}`;
 export const inputId = (index: number) => `_input_${index + 1}`;
 export const requirementId = (index: number) => `_requirement_${index + 1}`;
 export const shapeId = (elementId: string) => `${elementId}_shape`;

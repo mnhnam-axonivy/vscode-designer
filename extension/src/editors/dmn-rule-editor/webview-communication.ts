@@ -8,13 +8,14 @@ import { extensionLogOutputChannel } from '../../base/extension-output-channel';
 import { IvyEngineManager } from '../../engine/engine-manager';
 import { InitializeConnectionRequest, WebviewReadyNotification } from '../notification-helper';
 import { WebSocketForwarder } from '../websocket-forwarder';
-import { type DmnField, generateDmn } from './dmn/dmn-generator';
+import { type DmnObject, generateDmn } from './dmn/dmn-generator';
 import { dmnTypeOf, SUPPORTED_JAVA_TYPES } from './java-types';
 
 // keep in sync with webviews/dmn-rule-editor/src/protocol.ts
 type EngineContext = { app: string; project: string };
-type ChosenField = { dataClass: string; name: string; type: string };
-type Selection = { inputs: ChosenField[]; outputs: ChosenField[] };
+type ChosenField = { name: string; type: string };
+type ChosenObject = { dataClass: string; fullQualifiedName: string; fields: ChosenField[] };
+type Selection = { input: ChosenObject; output: ChosenObject };
 const ruleType: RequestType<void, { model: string; supportedTypes: string[] }> = { method: 'dmnRuleEditor/rule' };
 const applyType: RequestType<Selection, { error?: string }> = { method: 'dmnRuleEditor/apply' };
 const skipType: NotificationType<void> = { method: 'dmnRuleEditor/skip' };
@@ -92,21 +93,24 @@ const engineContext = async (projectDirectory: string): Promise<EngineContext | 
   }
 };
 
-const chosenFields = (fields: ChosenField[]): DmnField[] =>
-  fields.flatMap(field => {
+/** A field of another type is left out. */
+const dmnObject = ({ dataClass, fullQualifiedName, fields }: ChosenObject): DmnObject => ({
+  dataClass,
+  fullQualifiedName,
+  fields: fields.flatMap(field => {
     const type = dmnTypeOf(field.type);
-    return type ? [{ dataClass: field.dataClass, name: field.name, type }] : [];
-  });
-
-const labels = (fields: DmnField[]) => fields.map(field => `${field.dataClass}.${field.name}`).join(', ');
+    return type ? [{ name: field.name, type }] : [];
+  })
+});
 
 const createDecisionTable = async (model: string, uri: Uri, selection: Selection) => {
-  const inputs = chosenFields(selection.inputs);
-  const outputs = chosenFields(selection.outputs);
-  if (inputs.length === 0 || outputs.length === 0) {
-    return { error: l10n.t('No items selected. Please select at least one item.') };
+  const input = dmnObject(selection.input);
+  const output = dmnObject(selection.output);
+  const withoutFields = [input, output].find(object => object.fields.length === 0);
+  if (withoutFields) {
+    return { error: l10n.t('{0} has no field of the types String, Number or Boolean.', withoutFields.dataClass) };
   }
-  const description = `Created with New DMN Rule. Inputs: ${labels(inputs)}. Outputs: ${labels(outputs)}.`;
-  await workspace.fs.writeFile(uri, new TextEncoder().encode(generateDmn({ model, inputs, outputs, description })));
+  const description = `Created with New DMN Rule. Input: ${input.fullQualifiedName}. Output: ${output.fullQualifiedName}.`;
+  await workspace.fs.writeFile(uri, new TextEncoder().encode(generateDmn({ model, input, output, description })));
   return {};
 };

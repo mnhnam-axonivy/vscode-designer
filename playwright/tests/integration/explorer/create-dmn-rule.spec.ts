@@ -10,15 +10,16 @@ test('Add new DMN Rule', async ({ wsPage }) => {
   await explorer.addDmnRule(ruleName);
   const dmnRuleEditor = new DmnRuleEditor(wsPage, ruleName);
   await dmnRuleEditor.expectVisible();
-  await dmnRuleEditor.chooseField(dmnRuleEditor.inputs, 'Address.street');
-  await dmnRuleEditor.chooseField(dmnRuleEditor.outputs, 'Address.country');
+  await dmnRuleEditor.chooseDataClass(dmnRuleEditor.input, 'Address');
+  await dmnRuleEditor.chooseDataClass(dmnRuleEditor.output, 'Address');
   await dmnRuleEditor.createButton.click();
 
   await explorer.hasNodeExact(`${ruleName}.dmn`);
   const dmnEditor = new TextEditor(wsPage, `${ruleName}.dmn`);
   await dmnEditor.expectTabActive();
-  await expect(dmnEditor.content).toContainText('<inputData id="_input_1" name="street">');
-  await expect(dmnEditor.content).toContainText('<decision id="_decision" name="country">');
+  await expect(dmnEditor.content).toContainText('<inputData id="_input_1" name="address">');
+  await expect(dmnEditor.content).toContainText('<text>address.street</text>');
+  await expect(dmnEditor.content).toContainText('<variable id="_decision_variable" name="member_discount" typeRef="tAddress"/>');
 });
 
 test('Skip keeps the DMN Rule template', async ({ wsPage }) => {

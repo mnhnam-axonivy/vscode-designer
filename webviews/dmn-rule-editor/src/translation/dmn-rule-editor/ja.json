@@ -1,16 +1,16 @@
 {
   "create": "デシジョンテーブルを作成",
   "error": "エラーが発生しました: {{- error}}",
-  "inputs": "入力",
-  "inputsHelp": "デシジョンが読み取るフィールド。",
-  "intro": "データクラスのフィールドを選択してください。それぞれがデシジョンテーブルの入力または出力になります。String、Number、Boolean 型のフィールドを選択できます。その他の型のフィールドには「（サポートされていない型）」と表示されます。",
+  "input": "入力",
+  "inputHelp": "デシジョンが読み取るデータクラス。各フィールドが入力列になります。",
+  "intro": "入力と出力のデータクラスをそれぞれ 1 つ選択してください。そのフィールドがデシジョンテーブルの列になります。String、Number、Boolean 型のフィールドが使用され、その他の型のフィールドは除外されます。",
+  "leftOut": "除外",
+  "noDataClassFound": "データクラスが見つかりません",
   "noDataClasses": "このプロジェクトとそのプロジェクトの依存関係にデータクラスが見つかりませんでした。スキップして、DMN エディターで入力と出力を定義してください。",
-  "noFieldFound": "フィールドが見つかりません",
-  "outputs": "出力",
-  "outputsHelp": "デシジョンが設定するフィールド。",
-  "remove": "削除",
-  "searchPlaceholder": "データクラスのフィールドを検索 (例: Customer segment)",
+  "noSupportedField": "{{dataClass}} には String、Number、Boolean 型のフィールドがありません。",
+  "output": "出力",
+  "outputHelp": "デシジョンが設定するデータクラス。各フィールドが出力列になります。",
+  "searchPlaceholder": "データクラスを検索 (例: Invoice)",
   "skip": "スキップして既定のテーブルを維持",
-  "title": "{{model}} の入力と出力",
-  "unsupportedType": "（サポートされていない型）"
+  "title": "{{model}} の入力と出力"
 }

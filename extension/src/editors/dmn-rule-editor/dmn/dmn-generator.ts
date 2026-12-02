@@ -12,31 +12,48 @@ import {
   HIT_POLICY,
   inputId,
   modelNamespace,
-  requirementId
+  requirementId,
+  typeId
 } from './dmn-format';
-import { type Column, columnNames, decisionName, onlyOutput, resultTypeName } from './dmn-names';
+import { decisionName, objectName, onlyOutput, outputTypeName, typeName } from './dmn-names';
 
 export type DmnType = 'string' | 'number' | 'boolean';
-export type DmnField = { dataClass: string; name: string; type: DmnType };
-export type DmnRule = { model: string; inputs: DmnField[]; outputs: DmnField[]; description: string };
+export type DmnField = { name: string; type: DmnType };
+/** A data class with its fields of a DMN type. */
+export type DmnObject = { dataClass: string; fullQualifiedName: string; fields: DmnField[] };
+export type DmnRule = { model: string; input: DmnObject; output: DmnObject; description: string };
+
+type ItemDefinition = { name: string; components: DmnField[] };
+type Variable = { name: string; typeRef: string };
+/** One decision with its table, the input data it reads and the types they need. An input column is named by its expression. */
+type DecisionModel = {
+  model: string;
+  description: string;
+  itemDefinitions: ItemDefinition[];
+  inputData: Variable[];
+  decision: Variable;
+  inputColumns: DmnField[];
+  outputColumns: DmnField[];
+};
 
 const xmlBuilder = new XMLBuilder({ ignoreAttributes: false, format: true, suppressEmptyNode: true, suppressBooleanAttributes: false });
 
-const itemDefinition = (resultType: string, outputs: Column[]) => ({
-  ...attributes({ id: '_type', name: resultType, isCollection: false }),
-  itemComponent: outputs.map((output, index) => ({
-    ...attributes({ id: `_type_${index + 1}`, name: output.name, isCollection: false }),
-    typeRef: output.type
-  }))
-});
-
-const inputData = (inputs: Column[]) =>
-  inputs.map((input, index) => ({
-    ...attributes({ id: inputId(index), name: input.name }),
-    variable: attributes({ id: `${inputId(index)}_variable`, name: input.name, typeRef: input.type })
+const itemDefinitions = (definitions: ItemDefinition[]) =>
+  definitions.map((definition, index) => ({
+    ...attributes({ id: typeId(index), name: definition.name, isCollection: false }),
+    itemComponent: definition.components.map((component, componentIndex) => ({
+      ...attributes({ id: `${typeId(index)}_${componentIndex + 1}`, name: component.name, isCollection: false }),
+      typeRef: component.type
+    }))
   }));
 
-const decisionTable = (inputs: Column[], outputs: Column[]) => ({
+const inputData = (inputs: Variable[]) =>
+  inputs.map((input, index) => ({
+    ...attributes({ id: inputId(index), name: input.name }),
+    variable: attributes({ id: `${inputId(index)}_variable`, name: input.name, typeRef: input.typeRef })
+  }));
+
+const decisionTable = (inputs: DmnField[], outputs: DmnField[]) => ({
   ...attributes({ id: '_table', hitPolicy: HIT_POLICY }),
   input: inputs.map((input, index) => ({
     ...attributes({ id: `_table_input_${index + 1}`, label: input.name }),
@@ -62,12 +79,7 @@ const decisionTable = (inputs: Column[], outputs: Column[]) => ({
   }
 });
 
-export const generateDmn = (rule: DmnRule) => {
-  const columns = columnNames([...rule.inputs, ...rule.outputs]);
-  const inputs = columns.slice(0, rule.inputs.length);
-  const outputs = columns.slice(rule.inputs.length);
-  const decision = decisionName(rule.model, inputs, outputs);
-  const resultType = onlyOutput(outputs)?.type ?? resultTypeName(decision);
+const writeDmn = (dmn: DecisionModel) => {
   const definitions = {
     ...attributes({
       xmlns: DMN_NAMESPACES.model,
@@ -75,25 +87,60 @@ export const generateDmn = (rule: DmnRule) => {
       'xmlns:dc': DMN_NAMESPACES.dc,
       'xmlns:di': DMN_NAMESPACES.di,
       id: '_definitions',
-      name: rule.model,
-      namespace: modelNamespace(rule.model),
+      name: dmn.model,
+      namespace: modelNamespace(dmn.model),
       expressionLanguage: FEEL,
       typeLanguage: FEEL,
       exporter: EXPORTER
     }),
-    description: rule.description,
-    ...(onlyOutput(outputs) ? {} : { itemDefinition: itemDefinition(resultType, outputs) }),
-    inputData: inputData(inputs),
+    description: dmn.description,
+    itemDefinition: itemDefinitions(dmn.itemDefinitions),
+    inputData: inputData(dmn.inputData),
     decision: {
-      ...attributes({ id: DECISION_ID, name: decision }),
-      variable: attributes({ id: `${DECISION_ID}_variable`, name: decision, typeRef: resultType }),
-      informationRequirement: inputs.map((_, index) => ({
+      ...attributes({ id: DECISION_ID, name: dmn.decision.name }),
+      variable: attributes({ id: `${DECISION_ID}_variable`, name: dmn.decision.name, typeRef: dmn.decision.typeRef }),
+      informationRequirement: dmn.inputData.map((_, index) => ({
         ...attributes({ id: requirementId(index) }),
         requiredInput: attributes({ href: `#${inputId(index)}` })
       })),
-      decisionTable: decisionTable(inputs, outputs)
+      decisionTable: decisionTable(dmn.inputColumns, dmn.outputColumns)
     },
-    'dmndi:DMNDI': diagram(inputs.length)
+    'dmndi:DMNDI': diagram(dmn.inputData.length)
   };
   return xmlBuilder.build({ '?xml': attributes({ version: '1.0', encoding: 'UTF-8' }), definitions }) as string;
 };
+
+/**
+ * The input data class is one input data, typed by its data class, with a column per field: invoice.amount.
+ * The output data class types the result of the decision, with a column per field. A single output is the result itself.
+ */
+export const generateDmn = ({ model, input, output, description }: DmnRule) => {
+  const inputName = objectName(input.dataClass);
+  const inputType = typeName(input.dataClass);
+  const outputType = output.fullQualifiedName === input.fullQualifiedName ? inputType : outputTypeName(output.dataClass, inputType);
+  const single = onlyOutput(output.fields);
+  return writeDmn({
+    model,
+    description,
+    itemDefinitions: [
+      { name: inputType, components: input.fields },
+      ...(single || outputType === inputType ? [] : [{ name: outputType, components: output.fields }])
+    ],
+    inputData: [{ name: inputName, typeRef: inputType }],
+    decision: { name: decisionName(model, inputName, output.fields), typeRef: single?.type ?? outputType },
+    inputColumns: input.fields.map(field => ({ name: `${inputName}.${field.name}`, type: field.type })),
+    outputColumns: output.fields
+  });
+};
+
+/** A table that reads a text and gives a text, to be renamed in the DMN editor. */
+export const generateTemplate = (model: string) =>
+  writeDmn({
+    model,
+    description: 'Rename the input and the output, then add your rules.',
+    itemDefinitions: [],
+    inputData: [{ name: 'input', typeRef: 'string' }],
+    decision: { name: 'output', typeRef: 'string' },
+    inputColumns: [{ name: 'input', type: 'string' }],
+    outputColumns: [{ name: 'output', type: 'string' }]
+  });

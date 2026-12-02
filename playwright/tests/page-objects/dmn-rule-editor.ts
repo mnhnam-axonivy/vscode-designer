@@ -6,8 +6,8 @@ export class DmnRuleEditor {
   readonly tab: Locator;
   readonly view: Locator;
   readonly title: Locator;
-  readonly inputs: Locator;
-  readonly outputs: Locator;
+  readonly input: Locator;
+  readonly output: Locator;
   readonly createButton: Locator;
   readonly skipButton: Locator;
 
@@ -18,8 +18,8 @@ export class DmnRuleEditor {
     this.tab = wsPage.page.locator(`div.tab:has-text("DMN Rule ${ruleName}")`);
     this.view = webViewFrameLocator(wsPage);
     this.title = this.view.getByRole('heading', { name: `Inputs and outputs of ${ruleName}` });
-    this.inputs = this.view.getByRole('combobox').nth(0);
-    this.outputs = this.view.getByRole('combobox').nth(1);
+    this.input = this.view.getByRole('combobox').nth(0);
+    this.output = this.view.getByRole('combobox').nth(1);
     this.createButton = this.view.getByRole('button', { name: 'Create decision table' });
     this.skipButton = this.view.getByRole('button', { name: 'Skip, keep the default table' });
   }
@@ -29,9 +29,11 @@ export class DmnRuleEditor {
     await expect(this.title).toBeVisible();
   }
 
-  async chooseField(list: Locator, field: string) {
-    await list.fill(field);
-    await this.view.getByRole('option', { name: field }).click();
-    await list.press('Escape');
+  async chooseDataClass(picker: Locator, dataClass: string) {
+    await picker.fill(dataClass);
+    await this.view
+      .getByRole('option')
+      .filter({ has: this.view.getByText(dataClass, { exact: true }) })
+      .click();
   }
 }

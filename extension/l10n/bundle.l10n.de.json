@@ -303,6 +303,7 @@
   "Enter a rule name, e.g. member-discount": "Geben Sie einen Regelnamen ein, z. B. member-discount",
   "A DMN rule with this name already exists: {0}": "Eine DMN-Regel mit diesem Namen ist bereits vorhanden: {0}",
   "DMN Rule {0}": "DMN-Regel {0}",
+  "{0} has no field of the types String, Number or Boolean.": "{0} hat kein Feld der Typen String, Number oder Boolean.",
   "No items selected. Please select at least one item.": "Es wurden keine Elemente ausgewählt. Wählen Sie mindestens ein Element aus.",
   "Only letters, digits, and underscores are allowed -- Each segment must start with a letter or underscore -- No spaces -- Cannot be empty": "Nur Buchstaben, Ziffern und Unterstriche sind zulässig. Jedes Segment muss mit einem Buchstaben oder Unterstrich beginnen. Leerzeichen sind nicht zulässig. Das Feld darf nicht leer sein.",
   "Only letters, digits, underscores, and hyphens are allowed -- No spaces -- Cannot be empty -- Max {0} characters": "Nur Buchstaben, Ziffern, Unterstriche und Bindestriche sind zulässig. Leerzeichen sind nicht zulässig. Das Feld darf nicht leer sein. Maximal {0} Zeichen.",

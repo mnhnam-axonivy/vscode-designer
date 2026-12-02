@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDmnRuleEditor } from './context/useDmnRuleEditor';
 import { DataClassPicker } from './DataClassPicker';
-import type { ChosenObject, RuleDataClass } from './protocol';
+import type { RuleDataClass } from './protocol';
 import { useDataClasses } from './useDataClasses';
 
 const Loading = () => (
@@ -39,12 +39,6 @@ const NoDataClasses = ({ model, onSkip }: { model: string; onSkip: () => void })
   );
 };
 
-const chosenObject = ({ name, fullQualifiedName, fields }: RuleDataClass): ChosenObject => ({
-  dataClass: name,
-  fullQualifiedName,
-  fields: fields.map(field => ({ name: field.name, type: field.type }))
-});
-
 const hasSupportedField = (dataClass?: RuleDataClass) => dataClass?.fields.some(field => field.supported) ?? false;
 
 export const DmnRulePage = ({ context }: { context?: InscriptionContext }) => {
@@ -70,8 +64,8 @@ export const DmnRulePage = ({ context }: { context?: InscriptionContext }) => {
   const inputClass = dataClasses.find(dataClass => dataClass.fullQualifiedName === input);
   const outputClass = dataClasses.find(dataClass => dataClass.fullQualifiedName === output);
   const create = () => {
-    if (inputClass && outputClass) {
-      apply.mutate({ input: chosenObject(inputClass), output: chosenObject(outputClass) });
+    if (input && output) {
+      apply.mutate({ input, output, types: Object.fromEntries(ruleDataClasses.types) });
     }
   };
 

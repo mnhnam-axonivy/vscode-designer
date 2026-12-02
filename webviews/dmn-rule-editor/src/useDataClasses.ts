@@ -2,18 +2,17 @@ import type { InscriptionContext, Variable } from '@axonivy/process-editor-inscr
 import { useQueries } from '@tanstack/react-query';
 import { useClient } from './context/useClient';
 import { metaQuery, useMeta } from './context/useMeta';
-import type { RuleDataClass, RuleField } from './protocol';
+import type { JavaField, RuleDataClass } from './protocol';
+import { usableTypes } from './usable-types';
 
 const NO_PROJECT: InscriptionContext = { app: '', project: '' };
 
-const ruleField = (field: Variable, supportedTypes: string[]): RuleField => ({
-  name: field.attribute,
-  type: field.type,
-  simpleType: field.simpleType,
-  supported: supportedTypes.includes(field.type)
-});
+const javaField = (field: Variable): JavaField => ({ name: field.attribute, type: field.type });
 
-/** The data classes of the project and its dependencies, with their fields. The engine knows them once the Java classes are compiled. */
+/**
+ * The data classes of the project and its dependencies, with their fields, and the fields of every type the engine
+ * describes, the types of their fields included. The engine knows them once the Java classes are compiled.
+ */
 export const useDataClasses = (context: InscriptionContext | undefined, supportedTypes: string[]) => {
   const client = useClient();
   const project = context ?? NO_PROJECT;
@@ -25,11 +24,20 @@ export const useDataClasses = (context: InscriptionContext | undefined, supporte
   });
   const loading = dataClasses.isLoading || infos.some(info => info.isLoading);
   const error = dataClasses.error ?? infos.find(info => info.error)?.error;
+  const types = new Map(
+    infos.flatMap(info => Object.entries(info.data?.types ?? {}).map(([type, fields]) => [type, fields.map(javaField)] as const))
+  );
+  const isUsable = usableTypes(supportedTypes, types);
   const ruleDataClasses = (dataClasses.data ?? []).map((dataClass, index): RuleDataClass => ({
     fullQualifiedName: dataClass.fullQualifiedName,
     name: dataClass.name,
     namespace: dataClass.packageName,
-    fields: (infos[index]?.data?.types[dataClass.fullQualifiedName] ?? []).map(field => ruleField(field, supportedTypes))
+    fields: (infos[index]?.data?.types[dataClass.fullQualifiedName] ?? []).map(field => ({
+      name: field.attribute,
+      type: field.type,
+      simpleType: field.simpleType,
+      supported: isUsable(field.type)
+    }))
   }));
-  return { loading, error, dataClasses: ruleDataClasses };
+  return { loading, error, dataClasses: ruleDataClasses, types };
 };

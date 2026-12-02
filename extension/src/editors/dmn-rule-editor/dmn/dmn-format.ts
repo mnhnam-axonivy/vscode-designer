@@ -1,4 +1,4 @@
-import type { DmnType } from './dmn-generator';
+import type { FeelType } from './dmn-generator';
 
 // The DMN standard
 
@@ -21,7 +21,14 @@ export const HIT_POLICY = 'FIRST';
 export const ANY_VALUE = '-';
 
 /** A FEEL value per type, for the outputs of the placeholder row. */
-export const DEFAULT_VALUES: Record<DmnType, string> = { string: '""', number: '0', boolean: 'false' };
+const DEFAULT_VALUES = new Map<string, string>([
+  ['string', '""'],
+  ['number', '0'],
+  ['boolean', 'false']
+] satisfies [FeelType, string][]);
+
+/** The other types, dates, lists and data classes, have no value yet. */
+export const defaultValue = (typeRef: string) => DEFAULT_VALUES.get(typeRef) ?? 'null';
 
 // Our choices: the standard does not fix these
 

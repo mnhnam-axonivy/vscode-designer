@@ -1,10 +1,11 @@
-import type { DmnType } from './dmn/dmn-generator';
+import type { FeelType } from './dmn/dmn-generator';
 
-// The engine names a java.lang or java.math type without its package, so the class name is enough.
-// Temporary: remove it once composite objects can be sent to the DMN file.
-const DMN_TYPES = new Map<string, DmnType>([
+// The engine names a java.lang or java.math type without its package, so the class name is enough. Other types keep it.
+// The values of a Java object; its lists and data classes are resolved in java-objects.ts.
+const DMN_TYPES = new Map<string, FeelType>([
   ['String', 'string'],
   ['Boolean', 'boolean'],
+  ['boolean', 'boolean'],
   ['Number', 'number'],
   ['Byte', 'number'],
   ['Short', 'number'],
@@ -12,7 +13,21 @@ const DMN_TYPES = new Map<string, DmnType>([
   ['Long', 'number'],
   ['Float', 'number'],
   ['Double', 'number'],
-  ['BigDecimal', 'number']
+  ['BigDecimal', 'number'],
+  ['BigInteger', 'number'],
+  ['byte', 'number'],
+  ['short', 'number'],
+  ['int', 'number'],
+  ['long', 'number'],
+  ['float', 'number'],
+  ['double', 'number'],
+  ['Date', 'date'],
+  ['DateTime', 'date and time'],
+  ['Time', 'time'],
+  ['java.util.Date', 'date and time'],
+  ['java.time.LocalDate', 'date'],
+  ['java.time.LocalDateTime', 'date and time'],
+  ['java.time.LocalTime', 'time']
 ]);
 
 export const SUPPORTED_JAVA_TYPES = [...DMN_TYPES.keys()];

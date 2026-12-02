@@ -68,7 +68,7 @@
   "Enter a rule name, e.g. member-discount": "Enter a rule name, e.g. member-discount",
   "A DMN rule with this name already exists: {0}": "A DMN rule with this name already exists: {0}",
   "DMN Rule {0}": "DMN Rule {0}",
-  "{0} has no field of the types String, Number or Boolean.": "{0} has no field of the types String, Number or Boolean.",
+  "{0} has no field that can be a column of a decision table.": "{0} has no field that can be a column of a decision table.",
   "Version error": "Version error",
   "Dependency version error. There are conflicting versions specified. Check the Problems view.": "Dependency version error. There are conflicting versions specified. Check the Problems view.",
   "Ivy Archive Dependencies": "Ivy Archive Dependencies",

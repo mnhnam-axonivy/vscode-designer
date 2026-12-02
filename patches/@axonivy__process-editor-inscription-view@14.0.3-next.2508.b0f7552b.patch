@@ -1,0 +1,233 @@
+diff --git a/lib/inscription-view.css b/lib/inscription-view.css
+index 35659c1e3ffc089a21e406643c27795d277f2687..739e2b75b293882c3355f21814a2d6e6db02d11e 100644
+--- a/lib/inscription-view.css
++++ b/lib/inscription-view.css
+@@ -1,2 +1,2 @@
+-.editor-root{height:100%}.editor{color:var(--body);height:100%;position:relative}.editor a{color:var(--P300)}.content{flex:1;overflow:hidden}.tags{gap:var(--size-1);flex-wrap:wrap;font-size:12px;display:flex}.tag,.added-tag{justify-content:center;align-items:center;gap:var(--size-1);background:var(--background);border:var(--basic-border);border-radius:1rem;padding:3px 6px;display:flex}.tag-add{background:var(--P50);border:1px solid var(--P300)}.tag-remove{all:unset;flex:1;display:flex}.tag-remove-button{border:var(--basic-border)}.tag-add .ivy{transition:transform .2s cubic-bezier(.87,0,.13,1);transform:rotate(-45deg)}.tag-remove-button .ivy{transition:transform .2s cubic-bezier(.87,0,.13,1);transform:rotate(0)}.tag-remove-button .ivy,.tag-add .ivy{color:var(--P300)}.tag-remove .ivy{color:var(--N500)}.tag-remove-button .ivy,.tag-remove .ivy,.tag-add .ivy{text-align:center;font-size:18px;line-height:12px}.tag-remove:hover,.tag-add:hover{cursor:pointer}.tag-remove:focus-visible,.tag-add:focus-visible{box-shadow:var(--focus-shadow)}.tag-add .new-tag-input,.tag-remove-button .new-tag-input{box-shadow:none;color:var(--P300);field-sizing:content;background:0 0;border:0;outline:0;min-width:10px;font-size:12px}@supports not (field-sizing:content){.tag-add .new-tag-input,.tag-remove-button .new-tag-input{width:100px}}.tags .combobox-menu{margin-top:var(--size-1)}.error-fallback{flex-direction:column;display:flex;overflow-x:auto}.error-fallback :where(h3,h5){margin-block:var(--size-1);align-items:center;gap:.3rem;display:flex}.ui-table-cell .row-expand{--tree-gap:calc((20px + var(--size-1)))}.ui-table-cell:has(.row-expand-button){padding:var(--size-1)}.ui-table-cell .row-expand-button .ivy-chevron{transform:rotate(90deg)}.ui-table-cell .row-expand-button[data-state=collapsed] .ivy-chevron{transform:rotate(0)}.ui-table-cell .row-expand-label-info{color:var(--N500);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.tabs-root{flex-direction:column;display:flex;overflow:auto}.tabs-list{width:100%;padding-bottom:var(--size-2);flex-wrap:wrap;display:flex}.tabs-trigger{all:unset;padding:var(--size-2) var(--size-4) var(--size-2) var(--size-4);height:var(--size-3);white-space:nowrap;color:var(--N500);-webkit-user-select:none;user-select:none;cursor:pointer;border-bottom:1.5px solid var(--N500);justify-content:center;align-items:center;gap:var(--size-1);flex:1;font-family:inherit;font-size:12px;line-height:1;display:flex}.tabs-trigger:focus-visible{border:1.5px solid var(--body)}.tabs-trigger:hover,.tabs-trigger[data-state=active]{border-bottom:1.5px solid var(--body);color:var(--body)}.tabs-trigger:focus-visible{box-shadow:var(--focus-shadow);position:relative}.tabs-trigger[data-message=error]{color:var(--error-color)}.tabs-trigger[data-message=warning]{color:var(--warning-color)}.tabs-content{gap:var(--size-3);flex-direction:column;display:flex;overflow:auto}.tabs-trigger i{font-size:16px}.browser-dialog{--browser-padding:20px;background-color:var(--background);color:var(--body);box-shadow:var(--editor-shadow);padding:var(--browser-padding);z-index:3;width:100%;animation:.2s cubic-bezier(.27,0,.33,1) forwards contentShow;position:absolute;top:0;bottom:0;right:0}.browser-content{justify-content:space-between;gap:var(--size-2);flex-direction:column;height:100%;display:flex}.browser-content-exit{animation:.2s cubic-bezier(.73,0,.67,0) forwards contentExit}.browser-content .ui-table-root{max-height:unset}.browser-content .browser-helptext{background-color:var(--background);border:var(--basic-border);padding:var(--input-padding);gap:var(--size-1);border-radius:var(--border-r2);flex-direction:column;max-height:80px;margin:0;font-size:12px;display:flex;overflow:auto}.browser-title{color:var(--body);gap:var(--size-4);align-items:center;margin:0;font-size:16px;font-weight:500;display:flex}.browser-title .tabs-list{padding-bottom:var(--browser-padding)}.browser-title .tabs-list .tabs-trigger{font-size:14px}.browser-table-header{justify-content:space-between;align-items:center;display:flex}.loader-message{text-align:center;font-size:14px}.loader-message p{opacity:0;animation:1.5s infinite load-fade;display:inline-block}@keyframes load-fade{0%,to{opacity:0}50%{opacity:1}}@keyframes contentShow{0%{opacity:1;right:-100%}to{opacity:1;right:0}}@keyframes contentExit{0%{opacity:1;right:0}to{opacity:1;right:-100%}}@media (prefers-reduced-motion){.browser-dialog,.browser-content-exit{animation:none!important}}.code-editor{background:var(--N25);position:relative}.code-editor .loading{padding:var(--input-padding)}.code-editor .code-input{border-radius:var(--border-r1);border:var(--input-border);color:var(--body);text-align:start;padding:var(--input-padding);font-size:12px;line-height:12px}.code-editor .code-input:focus-within{border:var(--activ-border)}.code-editor .monaco-placeholder{white-space:nowrap;text-overflow:ellipsis;width:calc(100% - 60px);color:var(--N500);pointer-events:none;-webkit-user-select:none;user-select:none;font-size:12px;font-style:italic;display:none;position:absolute;top:12px;left:11px;overflow:hidden}.code-editor .monaco-placeholder.with-lineNumbers{left:35px}.code-editor .header .type{height:100%}.maximized-code-editor{width:100%;position:relative}.maximized-code-editor .code-input{height:calc(100vh - 150px)}.maximized-script-area{gap:var(--size-1);display:flex;position:relative}.maximized-script-area .ui-button{margin:var(--size-2);background-color:var(--background);position:absolute;top:0;right:0}.maximized-script-area .ui-button:hover{background-color:var(--N200)}.maximized-script-area:has(.monaco-editor .scrollbar.visible) .ui-button{z-index:20}.maximized-script-area .code-editor{border-radius:var(--border-r1)}.ui-table-cell .monaco-editor-background{background-color:unset}.ui-table-cell:has(.script-input){padding:0}.ui-table-cell .script-input .ui-input{background-color:#0000;border:none}.ui-table-cell .script-input .ui-input::placeholder{color:var(--N500);font-style:italic}.ui-select-row[data-state=selected] .ui-table-cell .script-input .ui-input{color:var(--background)}.ui-select-row[data-state=selected] .ui-table-cell .script-input .ui-input::placeholder{color:var(--N300)}.ui-table-cell .script-input .code-editor{border-radius:0}.ui-table-cell .script-input .code-editor .code-input{padding-right:55px}.ui-table-cell .script-input .ui-button{color:var(--body)}.ui-table-cell .code-editor .code-input{border-radius:0}.ui-table-cell .script-input .maximize-code-button{background-color:var(--N25);margin-right:30px}.ui-table-root{max-height:35vh}.ui-outline .ui-table-root{max-height:unset}.ui-table-root .ui-dnd-row-handle{margin-inline-end:var(--size-2)}.script-input{gap:var(--size-1);align-items:center;display:flex;position:relative}.script-input .code-editor{flex:1;position:relative}.script-input .ui-button{margin:var(--size-2);position:absolute;top:0;right:0}.ui-table-row.row-error{border:1px solid var(--error-color)}.ui-table-row.row-warning{border:1px solid var(--warning-color)}.ui-table-row:has(+.ui-table-row.row-error){border-bottom:1px solid var(--error-color)}.ui-table-row:has(+.ui-table-row.row-warning){border-bottom:1px solid var(--warning-color)}.resizable-code-editor{width:100%;position:relative}.resizable-code-editor .resize-line{cursor:ns-resize;background-color:#0000;border:none;width:100%;height:2px;margin:0;position:absolute}.resizable-code-editor .resize-line:where(:hover,[data-resize-active=true]){background-color:var(--body)}.script-area{gap:var(--size-1);display:flex;position:relative}.script-area .resizable-code-editor{flex:1;position:relative}.script-area .ui-button{margin:var(--size-2);background-color:var(--background);position:absolute;top:0;right:0}.script-area .ui-button:hover{background-color:var(--N200)}.script-area:has(.monaco-editor .scrollbar.visible) .ui-button{z-index:20}.script-area .code-editor{border-radius:var(--border-r1)}.combobox-input{gap:var(--size-1);align-items:center;display:flex}.combobox-input .ui-input,.combobox-input .code-editor{flex:auto}.combobox-input .ivy-chevron{transition:transform .3s cubic-bezier(.87,0,.13,1);transform:rotate(90deg)}.combobox-input [aria-expanded=true] .ivy-chevron{transform:rotate(-90deg)}.combobox-menu{text-align:start;background-color:var(--background);max-height:20rem;margin:var(--size-1) 0 0 0;z-index:10;box-shadow:var(--editor-shadow);left:var(--size-2);width:calc(100% - var(--size-4));border-radius:var(--border-r2);padding:0;font-size:12px;list-style:none;position:absolute;overflow:auto}.combobox-menu-entry{gap:var(--size-2);cursor:pointer;--basic-border:1px solid var(--N200);border-bottom:var(--basic-border);flex-direction:row;padding:.5rem;display:flex;overflow:hidden}.combobox-menu-entry:last-child{border-bottom:none}.combobox-menu-entry.hover{background:var(--P50)}.combobox-menu-entry.selected{background:var(--P300);color:var(--background)}.combobox-menu-entry-additional{color:var(--N500)}.combobox-menu-entry>div{align-items:center;gap:var(--size-1);white-space:nowrap;text-overflow:ellipsis;display:flex}.combobox-menu-entry .ivy{font-size:1rem}.info-text p{white-space:pre;margin:0}.rest-method-input>:first-child:has(~*){flex:0 0 8rem}.rest-method-input>*{width:100%}.rest-target-url .path-param,.rest-target-url .query-value{color:#0891b2}.rest-target-url .query-name{color:#a16207}.role-select>button{border:var(--basic-border);color:var(--N500);border-radius:1rem;padding:12px;font-size:18px;line-height:12px}.priority-select>:first-child:has(~*){flex:0 0 8rem}.priority-select>*{width:100%}
++.editor-root{height:100%}.editor{color:var(--body);height:100%;position:relative}.editor a{color:var(--P300)}.content{flex:1;overflow:hidden}.tags{gap:var(--size-1);flex-wrap:wrap;font-size:12px;display:flex}.tag,.added-tag{justify-content:center;align-items:center;gap:var(--size-1);background:var(--background);border:var(--basic-border);border-radius:1rem;padding:3px 6px;display:flex}.tag-add{background:var(--P50);border:1px solid var(--P300)}.tag-remove{all:unset;flex:1;display:flex}.tag-remove-button{border:var(--basic-border)}.tag-add .ivy{transition:transform .2s cubic-bezier(.87,0,.13,1);transform:rotate(-45deg)}.tag-remove-button .ivy{transition:transform .2s cubic-bezier(.87,0,.13,1);transform:rotate(0)}.tag-remove-button .ivy,.tag-add .ivy{color:var(--P300)}.tag-remove .ivy{color:var(--N500)}.tag-remove-button .ivy,.tag-remove .ivy,.tag-add .ivy{text-align:center;font-size:18px;line-height:12px}.tag-remove:hover,.tag-add:hover{cursor:pointer}.tag-remove:focus-visible,.tag-add:focus-visible{box-shadow:var(--focus-shadow)}.tag-add .new-tag-input,.tag-remove-button .new-tag-input{box-shadow:none;color:var(--P300);field-sizing:content;background:0 0;border:0;outline:0;min-width:10px;font-size:12px}@supports not (field-sizing:content){.tag-add .new-tag-input,.tag-remove-button .new-tag-input{width:100px}}.tags .combobox-menu{margin-top:var(--size-1)}.error-fallback{flex-direction:column;display:flex;overflow-x:auto}.error-fallback :where(h3,h5){margin-block:var(--size-1);align-items:center;gap:.3rem;display:flex}.ui-table-cell .row-expand{--tree-gap:calc((20px + var(--size-1)))}.ui-table-cell:has(.row-expand-button){padding:var(--size-1)}.ui-table-cell .row-expand-button .ivy-chevron{transform:rotate(90deg)}.ui-table-cell .row-expand-button[data-state=collapsed] .ivy-chevron{transform:rotate(0)}.ui-table-cell .row-expand-label-info{color:var(--N500);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.tabs-root{flex-direction:column;display:flex;overflow:auto}.tabs-list{width:100%;padding-bottom:var(--size-2);flex-wrap:wrap;display:flex}.tabs-trigger{all:unset;padding:var(--size-2) var(--size-4) var(--size-2) var(--size-4);height:var(--size-3);white-space:nowrap;color:var(--N500);-webkit-user-select:none;user-select:none;cursor:pointer;border-bottom:1.5px solid var(--N500);justify-content:center;align-items:center;gap:var(--size-1);flex:1;font-family:inherit;font-size:12px;line-height:1;display:flex}.tabs-trigger:focus-visible{border:1.5px solid var(--body)}.tabs-trigger:hover,.tabs-trigger[data-state=active]{border-bottom:1.5px solid var(--body);color:var(--body)}.tabs-trigger:focus-visible{box-shadow:var(--focus-shadow);position:relative}.tabs-trigger[data-message=error]{color:var(--error-color)}.tabs-trigger[data-message=warning]{color:var(--warning-color)}.tabs-content{gap:var(--size-3);flex-direction:column;display:flex;overflow:auto}.tabs-trigger i{font-size:16px}.browser-dialog{--browser-padding:20px;background-color:var(--background);color:var(--body);box-shadow:var(--editor-shadow);padding:var(--browser-padding);z-index:3;width:100%;animation:.2s cubic-bezier(.27,0,.33,1) forwards contentShow;position:absolute;top:0;bottom:0;right:0}.browser-content{justify-content:space-between;gap:var(--size-2);flex-direction:column;height:100%;display:flex}.browser-content-exit{animation:.2s cubic-bezier(.73,0,.67,0) forwards contentExit}.browser-content .ui-table-root{max-height:unset}.browser-content .browser-helptext{background-color:var(--background);border:var(--basic-border);padding:var(--input-padding);gap:var(--size-1);border-radius:var(--border-r2);flex-direction:column;max-height:80px;margin:0;font-size:12px;display:flex;overflow:auto}.browser-title{color:var(--body);gap:var(--size-4);align-items:center;margin:0;font-size:16px;font-weight:500;display:flex}.browser-title .tabs-list{padding-bottom:var(--browser-padding)}.browser-title .tabs-list .tabs-trigger{font-size:14px}.browser-table-header{justify-content:space-between;align-items:center;display:flex}.loader-message{text-align:center;font-size:14px}.loader-message p{opacity:0;animation:1.5s infinite load-fade;display:inline-block}@keyframes load-fade{0%,to{opacity:0}50%{opacity:1}}@keyframes contentShow{0%{opacity:1;right:-100%}to{opacity:1;right:0}}@keyframes contentExit{0%{opacity:1;right:0}to{opacity:1;right:-100%}}@media (prefers-reduced-motion){.browser-dialog,.browser-content-exit{animation:none!important}}.code-editor{background:var(--N25);position:relative}.code-editor .loading{padding:var(--input-padding)}.code-editor .code-input{border-radius:var(--border-r1);border:var(--input-border);color:var(--body);text-align:start;padding:var(--input-padding);font-size:12px;line-height:12px}.code-editor .code-input:focus-within{border:var(--activ-border)}.code-editor .monaco-placeholder{white-space:nowrap;text-overflow:ellipsis;width:calc(100% - 60px);color:var(--N500);pointer-events:none;-webkit-user-select:none;user-select:none;font-size:12px;font-style:italic;display:none;position:absolute;top:12px;left:11px;overflow:hidden}.code-editor .monaco-placeholder.with-lineNumbers{left:35px}.code-editor .header .type{height:100%}.maximized-code-editor{width:100%;position:relative}.maximized-code-editor .code-input{height:calc(100vh - 150px)}.maximized-script-area{gap:var(--size-1);display:flex;position:relative}.maximized-script-area .ui-button{margin:var(--size-2);background-color:var(--background);position:absolute;top:0;right:0}.maximized-script-area .ui-button:hover{background-color:var(--N200)}.maximized-script-area:has(.monaco-editor .scrollbar.visible) .ui-button{z-index:20}.maximized-script-area .code-editor{border-radius:var(--border-r1)}.ui-table-cell .monaco-editor-background{background-color:unset}.ui-table-cell:has(.script-input){padding:0}.ui-table-cell .script-input .ui-input{background-color:#0000;border:none}.ui-table-cell .script-input .ui-input::placeholder{color:var(--N500);font-style:italic}.ui-select-row[data-state=selected] .ui-table-cell .script-input .ui-input{color:var(--background)}.ui-select-row[data-state=selected] .ui-table-cell .script-input .ui-input::placeholder{color:var(--N300)}.ui-table-cell .script-input .code-editor{border-radius:0}.ui-table-cell .script-input .code-editor .code-input{padding-right:55px}.ui-table-cell .script-input .ui-button{color:var(--body)}.ui-table-cell .code-editor .code-input{border-radius:0}.ui-table-cell .script-input .maximize-code-button{background-color:var(--N25);margin-right:30px}.ui-table-root{max-height:35vh}.ui-outline .ui-table-root{max-height:unset}.ui-table-root .ui-dnd-row-handle{margin-inline-end:var(--size-2)}.script-input{gap:var(--size-1);align-items:center;display:flex;position:relative}.script-input .code-editor{flex:1;position:relative}.script-input .ui-button{margin:var(--size-2);position:absolute;top:0;right:0}.ui-table-row.row-error{border:1px solid var(--error-color)}.ui-table-row.row-warning{border:1px solid var(--warning-color)}.ui-table-row:has(+.ui-table-row.row-error){border-bottom:1px solid var(--error-color)}.ui-table-row:has(+.ui-table-row.row-warning){border-bottom:1px solid var(--warning-color)}.resizable-code-editor{width:100%;position:relative}.resizable-code-editor .resize-line{cursor:ns-resize;background-color:#0000;border:none;width:100%;height:2px;margin:0;position:absolute}.resizable-code-editor .resize-line:where(:hover,[data-resize-active=true]){background-color:var(--body)}.script-area{gap:var(--size-1);display:flex;position:relative}.script-area .resizable-code-editor{flex:1;position:relative}.script-area .ui-button{margin:var(--size-2);background-color:var(--background);position:absolute;top:0;right:0}.script-area .ui-button:hover{background-color:var(--N200)}.script-area:has(.monaco-editor .scrollbar.visible) .ui-button{z-index:20}.script-area .code-editor{border-radius:var(--border-r1)}.combobox-input{gap:var(--size-1);align-items:center;display:flex}.combobox-input .ui-input,.combobox-input .code-editor{flex:auto}.combobox-input .ivy-chevron{transition:transform .3s cubic-bezier(.87,0,.13,1);transform:rotate(90deg)}.combobox-input [aria-expanded=true] .ivy-chevron{transform:rotate(-90deg)}.combobox-menu{text-align:start;background-color:var(--background);max-height:20rem;margin:var(--size-1) 0 0 0;z-index:10;box-shadow:var(--editor-shadow);left:var(--size-2);width:calc(100% - var(--size-4));border-radius:var(--border-r2);padding:0;font-size:12px;list-style:none;position:absolute;overflow:auto}.combobox-menu-entry{gap:var(--size-2);cursor:pointer;--basic-border:1px solid var(--N200);border-bottom:var(--basic-border);flex-direction:row;padding:.5rem;display:flex;overflow:hidden}.combobox-menu-entry:last-child{border-bottom:none}.combobox-menu-entry.hover{background:var(--P50)}.combobox-menu-entry.selected{background:var(--P300);color:var(--background)}.combobox-menu-entry-additional{color:var(--N500)}.combobox-menu-entry>div{align-items:center;gap:var(--size-1);white-space:nowrap;text-overflow:ellipsis;display:flex}.combobox-menu-entry .ivy{font-size:1rem}.info-text p{white-space:pre-wrap;margin:0}.rest-method-input>:first-child:has(~*){flex:0 0 8rem}.rest-method-input>*{width:100%}.rest-target-url .path-param,.rest-target-url .query-value{color:#0891b2}.rest-target-url .query-name{color:#a16207}.role-select>button{border:var(--basic-border);color:var(--N500);border-radius:1rem;padding:12px;font-size:18px;line-height:12px}.priority-select>:first-child:has(~*){flex:0 0 8rem}.priority-select>*{width:100%}
+ /*$vite$:1*/
+\ No newline at end of file
+diff --git a/lib/inscription-view.js b/lib/inscription-view.js
+index 4ad96e18988e47aea16b4958c9acbf4eb063ef62..7089fb9b28574996c9eda6a0e44bc2dc5b515e09 100644
+--- a/lib/inscription-view.js
++++ b/lib/inscription-view.js
+@@ -129,10 +129,10 @@ var fn = (e, t) => e.flatMap((e) => {
+ 	if (t) return {
+ 		message: t.message,
+ 		variant: t.severity.toLocaleLowerCase(),
+-		reference: {
++		reference: t.url ? {
+ 			tooltip: t.code,
+ 			openUrl: () => e(t.url)
+-		}
++		} : void 0
+ 	};
+ }, mn = T(({ type: e }) => {
+ 	let { t } = O();
+@@ -1611,7 +1611,7 @@ var Hr = ({ value: e, onChange: t, context: n, macro: r, onMountFuncs: i, option
+ 	let t = e.getModel()?.getFullModelRange();
+ 	t && e.setPosition(t.getEndPosition()), e.focus();
+ }, Wr = (e) => {
+-	let [t, n] = D();
++	let [t, n] = D(), replacesValue = it(BrowserReplacesValue);
+ 	return {
+ 		setEditor: n,
+ 		modifyEditor: (n, r) => {
+@@ -1620,7 +1620,7 @@ var Hr = ({ value: e, onChange: t, context: n, macro: r, onMountFuncs: i, option
+ 			if (!i) return;
+ 			let a = Gr(n, r, e);
+ 			t.executeEdits("browser", [...Kr(t, i, n.firstLine), {
+-				range: qr(t, r) || i,
++				range: qr(t, r, replacesValue) || i,
+ 				text: a,
+ 				forceMoveMarkers: !0
+ 			}]), r === "func" && Jr(t, a);
+@@ -1643,9 +1643,9 @@ var Hr = ({ value: e, onChange: t, context: n, macro: r, onMountFuncs: i, option
+ 	range: e.getModel()?.getFullModelRange().collapseToStart() ?? t,
+ 	text: n,
+ 	forceMoveMarkers: !0
+-}] : [], qr = (e, t) => {
++}] : [], qr = (e, t, replacesValue) => {
+ 	let n = e.getModel();
+-	if (t === "condition" && n) return n.getFullModelRange();
++	if ((t === "condition" || replacesValue) && n) return n.getFullModelRange();
+ }, Jr = (e, t) => {
+ 	let n = e.getValue(), r = e.getModel();
+ 	if (r && t.indexOf("(") !== -1) {
+@@ -1870,10 +1870,10 @@ var ti = ({ cell: e, type: t, browsers: n, placeholder: r }) => t === void 0 ||
+ 	placeholder: r
+ }), { columnHelper: ni, tableOptions: ri } = ze(), ii = (e, t, n, r) => {
+ 	let { t: i } = O(), [a, o] = D(() => ai(t, e)), [s, c] = D(e), [l, u] = D(t), [d, f] = D(!0), p = at((e) => o((n) => rr.loadChildrenFor(t, e.type, n)), [t, o]), h = E(() => ni.columns([ni.accessor("attribute", {
+-		header: (e) => /* @__PURE__ */ A(m, {
++		header: (e) => e.table.getCanSomeRowsExpand() ? /* @__PURE__ */ A(m, {
+ 			header: e,
+ 			name: i("common.label.attribute")
+-		}),
++		}) : /* @__PURE__ */ A("span", { children: i("common.label.attribute") }),
+ 		cell: (e) => /* @__PURE__ */ A(ir, {
+ 			cell: e,
+ 			isLoaded: e.row.original.isLoaded,
+@@ -3938,6 +3938,126 @@ function ao() {
+ 		updateUserConfig: n
+ 	};
+ }
++// src/components/parts/program/configuration/field-mapping.ts
++// A widget keyed <selectKey>[<value>].<name> maps a field of the value <value> of the multi-select <selectKey>, e.g.
++// decision[invoice-discount#discount].output.discountPercent. The value may hold brackets and dots itself, so it ends
++// at the last "]." of the key.
++var mappingKeyOf = (widget) => {
++	let configKey = "configKey" in widget ? widget.configKey : "";
++	let valueStart = configKey.indexOf("["), valueEnd = configKey.lastIndexOf("].");
++	if (valueStart < 1 || valueEnd < valueStart || valueEnd + 2 >= configKey.length || configKey.slice(0, valueStart).includes("]")) return;
++	return {
++		selectKey: configKey.slice(0, valueStart),
++		value: configKey.slice(valueStart + 1, valueEnd),
++		name: configKey.slice(valueEnd + 2)
++	};
++}, isMappingWidget = (widget) => mappingKeyOf(widget) !== void 0, isMappingField = (widget) => widget.widgetType === "SCRIPT" && isMappingWidget(widget), firstSelectedValue = (userConfig, selectKey) => {
++	let selectedValues = userConfig[selectKey];
++	return typeof selectedValues == "string" ? selectedValues.split(",")[0]?.trim() : void 0;
++}, isShown = (widget, userConfig) => {
++	let mappingKey = mappingKeyOf(widget);
++	return !mappingKey || firstSelectedValue(userConfig, mappingKey.selectKey) === mappingKey.value;
++}, shownGroups = (groups, userConfig) => groups.map((group) => ({
++	...group,
++	mapping: group.widgets.some(isMappingWidget),
++	widgets: group.widgets.filter((widget) => isShown(widget, userConfig))
++})).filter((group) => group.widgets.length > 0 && (!group.mapping || group.widgets.some(isMappingWidget)));
++// src/components/parts/program/configuration/type-check.ts
++var TYPE_KINDS = {
++	number: ["Number", "Integer", "Long", "Double", "Float", "Short", "Byte", "BigDecimal", "BigInteger", "int", "long", "double", "float", "short", "byte"],
++	text: ["String", "Character", "char"],
++	boolean: ["Boolean", "boolean"],
++	date: ["Date", "DateTime", "LocalDate", "LocalDateTime", "OffsetDateTime", "ZonedDateTime", "Calendar", "Instant"],
++	time: ["Time", "LocalTime", "OffsetTime"],
++	duration: ["Duration", "Period"]
++}, simpleTypeName = (type) => (type ?? "").split("<")[0]?.split(".").pop() ?? "", kindOf = (type) => {
++	let typeName = simpleTypeName(type);
++	return Object.entries(TYPE_KINDS).find(([, typeNames]) => typeNames.includes(typeName))?.[0];
++}, isNameStart = (character) => character >= "a" && character <= "z" || character >= "A" && character <= "Z" || character === "_" || character === "$", isDigit = (character) => character >= "0" && character <= "9", isName = (name) => {
++	let [first, ...others] = [...name];
++	return first !== void 0 && isNameStart(first) && others.every((character) => isNameStart(character) || isDigit(character));
++}, fieldType = (expression, processData) => {
++	let [variable, ...fieldNames] = expression.trim().split(".");
++	if (variable !== "in" || fieldNames.length === 0 || !fieldNames.every(isName)) return;
++	let type = processData.variables.find((candidate) => candidate.attribute === variable)?.type;
++	for (let fieldName of fieldNames) type = type === void 0 ? void 0 : processData.types[type]?.find((field) => field.attribute === fieldName)?.type;
++	return type;
++}, typeMismatch = (expression, requiredType, processData) => {
++	let requiredKind = kindOf(requiredType), foundType = requiredKind ? fieldType(expression, processData) : void 0, foundKind = kindOf(foundType);
++	if (!foundKind || foundKind === requiredKind) return;
++	return {
++		field: expression.trim(),
++		found: simpleTypeName(foundType),
++		required: simpleTypeName(requiredType)
++	};
++};
++// src/components/parts/program/configuration/FieldMapping.tsx
++var BrowserReplacesValue = rt(!1), mappingRows = (widgets) => {
++	let takenAttributes = /* @__PURE__ */ new Set();
++	return widgets.map((widget) => {
++		let attribute = widget.label;
++		for (let number = 2; takenAttributes.has(attribute); number++) attribute = `${widget.label} (${number})`;
++		return takenAttributes.add(attribute), {
++			attribute,
++			widget
++		};
++	});
++}, rowsVariableInfo = (rows) => ({
++	variables: rows.map(({ attribute, widget }) => {
++		let type = widget.requiredType || F.STRING;
++		return {
++			attribute,
++			type,
++			simpleType: type,
++			description: widget.help
++		};
++	}),
++	types: {}
++}), rowValues = (rows, userConfig) => Object.fromEntries(rows.flatMap(({ attribute, widget }) => {
++	let value = userConfig[widget.configKey];
++	return value ? [[attribute, value]] : [];
++})), useTypeMismatches = (rows) => {
++	let { t } = O(), { config } = ao(), { elementContext: context } = I(), { data: processData } = z("meta/scripting/in", {
++		context,
++		location: "userConfig"
++	}, yt), rowsPath = In(["userConfig"]);
++	return rows.flatMap(({ attribute, widget }) => {
++		let mismatch = typeMismatch(config.userConfig[widget.configKey] ?? "", widget.requiredType, processData);
++		return mismatch ? [{
++			path: Ln(rowsPath, [attribute]),
++			message: t("part.program.configuration.typeMismatch", mismatch),
++			severity: "ERROR",
++			code: "",
++			url: ""
++		}] : [];
++	});
++}, FieldMapping = ({ widgets }) => {
++	let dataContext = on(), { config, updateUserConfig } = ao(), rows = E(() => mappingRows(widgets), [widgets]), variableInfo = E(() => rowsVariableInfo(rows), [rows]), typeMismatches = useTypeMismatches(rows), onChange = (change) => rows.forEach(({ attribute, widget }) => {
++		let value = change[attribute] ?? "";
++		value !== (config.userConfig[widget.configKey] ?? "") && updateUserConfig(widget.configKey, value);
++	});
++	return /* @__PURE__ */ A(an, {
++		context: {
++			...dataContext,
++			validations: [...dataContext.validations, ...typeMismatches]
++		},
++		children: /* @__PURE__ */ A(BrowserReplacesValue, {
++			value: !0,
++			children: /* @__PURE__ */ A(Wa, {
++				path: "userConfig",
++				data: rowValues(rows, config.userConfig),
++				variableInfo,
++				onChange,
++				browsers: [
++					"attr",
++					"func",
++					"type",
++					"cms"
++				]
++			})
++		})
++	});
++};
+ // src/components/parts/program/configuration/ConfigurationPart.tsx
+ function oo() {
+ 	let { t: e } = O(), { config: t, defaultConfig: n } = ao(), r = (e) => [e.userConfig], i = U(["userConfig"]), a = V(r(n), r(t), i);
+@@ -3953,7 +4073,7 @@ var so = () => {
+ 	let { t: e } = O(), { config: t } = ao(), { context: n } = I(), r = z("meta/program/editor", {
+ 		context: n,
+ 		type: t.javaClass
+-	}, []).data;
++	}, []).data, groups = E(() => shownGroups(r, t.userConfig), [r, t.userConfig]);
+ 	return /* @__PURE__ */ A(k, { children: r.length === 0 ? /* @__PURE__ */ A(W, {
+ 		label: e("part.program.configuration.title"),
+ 		defaultOpen: !0,
+@@ -3962,15 +4082,18 @@ var so = () => {
+ 			message: "No configuration needed",
+ 			variant: "info"
+ 		})
+-	}) : r.map((e, t) => /* @__PURE__ */ A(W, {
+-		label: e.name,
+-		defaultOpen: t === 0,
+-		path: "userConfig",
+-		children: e.widgets.map((e, t) => /* @__PURE__ */ A(h, {
+-			className: "configuration-widget",
+-			children: /* @__PURE__ */ A(co, { widget: e })
+-		}, t))
+-	}, e.name)) });
++	}) : groups.map((e, t) => {
++		let mappingFields = e.widgets.filter(isMappingField);
++		return /* @__PURE__ */ j(W, {
++			label: e.name,
++			defaultOpen: t === 0 || e.mapping,
++			path: "userConfig",
++			children: [e.widgets.filter((e) => !isMappingField(e)).map((e, t) => /* @__PURE__ */ A(h, {
++				className: "configuration-widget",
++				children: /* @__PURE__ */ A(co, { widget: e })
++			}, t)), mappingFields.length > 0 && /* @__PURE__ */ A(FieldMapping, { widgets: mappingFields })]
++		}, e.name);
++	}) });
+ }, co = ({ widget: e }) => {
+ 	let { config: t, updateUserConfig: n } = ao();
+ 	if (lo(e)) {

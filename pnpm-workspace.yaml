@@ -7,6 +7,7 @@ minimumReleaseAgeExclude:
 overrides:
   dompurify: '>=3.4.11'
 patchedDependencies:
+  '@axonivy/process-editor-inscription-view@14.0.3-next.2508.b0f7552b': patches/@axonivy__process-editor-inscription-view@14.0.3-next.2508.b0f7552b.patch
   monaco-editor: patches/monaco-editor.patch
 preferWorkspacePackages: true
 publicHoistPattern:

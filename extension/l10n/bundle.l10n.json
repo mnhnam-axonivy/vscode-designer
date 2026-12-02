@@ -67,6 +67,7 @@
   "Add New DMN Rule": "Add New DMN Rule",
   "Enter a rule name, e.g. member-discount": "Enter a rule name, e.g. member-discount",
   "A DMN rule with this name already exists: {0}": "A DMN rule with this name already exists: {0}",
+  "DMN Rule {0}": "DMN Rule {0}",
   "Version error": "Version error",
   "Dependency version error. There are conflicting versions specified. Check the Problems view.": "Dependency version error. There are conflicting versions specified. Check the Problems view.",
   "Ivy Archive Dependencies": "Ivy Archive Dependencies",

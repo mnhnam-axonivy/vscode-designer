@@ -4,7 +4,7 @@ import type { NotificationType } from 'vscode-messenger-common';
 import { logErrorMessage, logInformationMessage } from '../base/logging-util';
 
 export const WebviewReadyNotification: NotificationType<void> = { method: 'ready' };
-export const InitializeConnectionRequest: NotificationType<{ file: string; readOnly?: boolean }> = {
+export const InitializeConnectionRequest: NotificationType<{ file: string; app?: string; project?: string; readOnly?: boolean }> = {
   method: 'initializeConnection'
 };
 

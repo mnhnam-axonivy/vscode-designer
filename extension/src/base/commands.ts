@@ -88,7 +88,9 @@ export type ConfigEditorCommand =
   | 'ivyEditor.openWebServiceClientEditor'
   | 'ivyEditor.openRestClientEditor'
   | 'ivyEditor.openCustomFieldEditor';
-export type EditorCommand = 'ivyEditor.openCmsEditor';
+export type EditorCommand =
+  | 'ivyEditor.openCmsEditor'
+  | 'ivyEditor.openDmnRuleEditor';
 export type JavaCommand =
   | 'java.project.import.command'
   | 'java.clean.workspace'

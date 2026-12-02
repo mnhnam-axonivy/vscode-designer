@@ -27,8 +27,9 @@ export const useRuleFields = (context: InscriptionContext | undefined, supported
     )
   });
   const loading = dataClasses.isLoading || infos.some(info => info.isLoading);
+  const error = dataClasses.error ?? infos.find(info => info.error)?.error;
   const fields = (dataClasses.data ?? []).flatMap((dataClass, index) =>
     (infos[index]?.data?.types[dataClass.fullQualifiedName] ?? []).map(field => ruleField(dataClass, field, supportedTypes))
   );
-  return { loading, fields };
+  return { loading, error, fields };
 };

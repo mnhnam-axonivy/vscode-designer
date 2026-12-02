@@ -1,5 +1,6 @@
 {
   "create": "Entscheidungstabelle erstellen",
+  "error": "Ein Fehler ist aufgetreten: {{- error}}",
   "inputs": "Eingaben",
   "inputsHelp": "Die Felder, die die Entscheidung liest.",
   "intro": "Wählen Sie Felder Ihrer Datenklassen: Jedes wird zu einer Eingabe oder Ausgabe der Entscheidungstabelle. Wählbar sind Felder der Typen String, Number und Boolean; ein Feld eines anderen Typs ist mit „(nicht unterstützter Typ)“ markiert.",

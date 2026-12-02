@@ -1,5 +1,6 @@
 {
   "create": "Create decision table",
+  "error": "An error has occurred: {{- error}}",
   "inputs": "Inputs",
   "inputsHelp": "The fields the decision reads.",
   "intro": "Choose fields of your data classes: each becomes an input or an output of the decision table. Fields of the types String, Number and Boolean can be chosen; a field of another type is marked \"(unsupported type)\".",

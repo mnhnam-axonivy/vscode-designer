@@ -1,12 +1,11 @@
 import type { InscriptionContext } from '@axonivy/process-editor-inscription-protocol';
-import { Button, Flex, Message, Spinner } from '@axonivy/ui-components';
-import { useQuery } from '@tanstack/react-query';
+import { Button, Flex, Message, PanelMessage, Spinner } from '@axonivy/ui-components';
+import { IvyIcons } from '@axonivy/ui-icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { HOST_EXTENSION } from 'vscode-messenger-common';
-import type { Messenger } from 'vscode-messenger-webview';
+import { useDmnRuleEditor } from './context/useDmnRuleEditor';
 import { FieldList } from './FieldList';
-import { type ChosenField, DmnRuleEditorApplyRequest, DmnRuleEditorRuleRequest, DmnRuleEditorSkipNotification } from './protocol';
+import type { ChosenField } from './protocol';
 import { useRuleFields } from './useRuleFields';
 
 const Loading = () => (
@@ -40,23 +39,22 @@ const NoDataClasses = ({ model, onSkip }: { model: string; onSkip: () => void })
   );
 };
 
-export const DmnRulePage = ({ messenger, context }: { messenger: Messenger; context?: InscriptionContext }) => {
+export const DmnRulePage = ({ context }: { context?: InscriptionContext }) => {
   const { t } = useTranslation();
   const [inputs, setInputs] = useState<string[]>([]);
   const [outputs, setOutputs] = useState<string[]>([]);
-  const [error, setError] = useState<string>();
-  const [applying, setApplying] = useState(false);
-  const rule = useQuery({
-    queryKey: ['dmnRuleEditor', 'rule'],
-    queryFn: () => messenger.sendRequest(DmnRuleEditorRuleRequest, HOST_EXTENSION)
-  });
-  const { loading, fields } = useRuleFields(context, rule.data?.supportedTypes ?? []);
+  const { rule, apply, skip } = useDmnRuleEditor();
+  const ruleFields = useRuleFields(context, rule.data?.supportedTypes ?? []);
 
-  if (!rule.data || loading) {
+  if (rule.isPending || ruleFields.loading) {
     return <Loading />;
   }
+  if (rule.isError || ruleFields.error) {
+    const error = rule.error ?? ruleFields.error;
+    return <PanelMessage icon={IvyIcons.ErrorXMark} message={t('error', { error: error?.message })} />;
+  }
   const model = rule.data.model;
-  const skip = () => messenger.sendNotification(DmnRuleEditorSkipNotification, HOST_EXTENSION);
+  const fields = ruleFields.fields;
   if (fields.length === 0) {
     return <NoDataClasses model={model} onSkip={skip} />;
   }
@@ -67,28 +65,23 @@ export const DmnRulePage = ({ messenger, context }: { messenger: Messenger; cont
       const field = fieldsById.get(id);
       return field ? [{ dataClass: field.dataClass, name: field.name, type: field.type }] : [];
     });
-
-  const apply = async () => {
-    setApplying(true);
-    try {
-      const result = await messenger.sendRequest(DmnRuleEditorApplyRequest, HOST_EXTENSION, {
-        inputs: chosen(inputs),
-        outputs: chosen(outputs)
-      });
-      setError(result.error);
-    } finally {
-      setApplying(false);
-    }
-  };
+  const create = () => apply.mutate({ inputs: chosen(inputs), outputs: chosen(outputs) });
 
   return (
     <Flex direction='column' gap={4} className='max-w-3xl p-6'>
       <PageHeader model={model} />
       <FieldList title={t('inputs')} help={t('inputsHelp')} fields={fields} value={inputs} onChange={setInputs} excludedIds={outputs} />
       <FieldList title={t('outputs')} help={t('outputsHelp')} fields={fields} value={outputs} onChange={setOutputs} excludedIds={inputs} />
-      {error && <Message variant='error' message={error} />}
+      {apply.isError && <Message variant='error' message={apply.error.message} />}
       <Flex gap={2}>
-        <Button variant='primary' size='large' disabled={applying || inputs.length === 0 || outputs.length === 0} onClick={apply}>
+        <Button
+          variant='primary'
+          size='large'
+          disabled={apply.isPending || inputs.length === 0 || outputs.length === 0}
+          icon={apply.isPending ? IvyIcons.Spinner : IvyIcons.Plus}
+          spin={apply.isPending}
+          onClick={create}
+        >
           {t('create')}
         </Button>
         <Button size='large' onClick={skip}>

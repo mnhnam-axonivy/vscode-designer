@@ -1,0 +1,9 @@
+{
+  "part": {
+    "program": {
+      "configuration": {
+        "typeMismatch": "Typ passt nicht: {{field}} ist {{found}}, nicht {{required}}."
+      }
+    }
+  }
+}

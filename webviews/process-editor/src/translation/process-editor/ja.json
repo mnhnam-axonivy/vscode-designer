@@ -1,0 +1,9 @@
+{
+  "part": {
+    "program": {
+      "configuration": {
+        "typeMismatch": "型が一致しません: {{field}} は {{found}} で、{{required}} ではありません。"
+      }
+    }
+  }
+}

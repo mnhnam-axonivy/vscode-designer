@@ -70,5 +70,18 @@
       "visual" : {
         "at" : { "x" : 832, "y" : 64 }
       }
+    }, {
+      "id" : "f16",
+      "type" : "ProgramInterface",
+      "config" : {
+        "javaClass" : "TestRuleProgram",
+        "userConfig" : {
+          "decision" : "rule#price",
+          "decision[rule#price].input.amount" : "in"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 704, "y" : 160 }
+      }
     } ]
 }

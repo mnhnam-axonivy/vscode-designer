@@ -8,6 +8,7 @@ overrides:
   dompurify: '>=3.4.11'
 
 patchedDependencies:
+  '@axonivy/process-editor-inscription-view@14.0.3-next.2508.b0f7552b': d5ba23d073f315ddb98350a57484a78a2d2c0f9aeca78278a625a51e1e58f525
   monaco-editor: a7ef5f69f9d0f345143db9a17c505cdf046585e639a2448c68dec2403a6dbaf5
 
 importers:
@@ -443,16 +444,16 @@ importers:
   webviews/process-editor:
     dependencies:
       '@axonivy/process-editor':
-        specifier: next-14.0.3
+        specifier: 14.0.3-next.2508.b0f7552b
         version: 14.0.3-next.2508.b0f7552b(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(inversify@6.2.2(reflect-metadata@0.2.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(reflect-metadata@0.2.2)(snabbdom@3.5.1)
       '@axonivy/process-editor-inscription':
-        specifier: next-14.0.3
+        specifier: 14.0.3-next.2508.b0f7552b
         version: 14.0.3-next.2508.b0f7552b(d3f2a67d716e23d296163f2da84b4d1d)
       '@axonivy/process-editor-inscription-view':
-        specifier: next-14.0.3
-        version: 14.0.3-next.2508.b0f7552b(69b57264f4f0389aa654ca9041477983)
+        specifier: 14.0.3-next.2508.b0f7552b
+        version: 14.0.3-next.2508.b0f7552b(patch_hash=d5ba23d073f315ddb98350a57484a78a2d2c0f9aeca78278a625a51e1e58f525)(69b57264f4f0389aa654ca9041477983)
       '@axonivy/process-editor-protocol':
-        specifier: next-14.0.3
+        specifier: 14.0.3-next.2508.b0f7552b
         version: 14.0.3-next.2508.b0f7552b(inversify@6.2.2(reflect-metadata@0.2.2))
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
@@ -5870,7 +5871,7 @@ snapshots:
 
   '@axonivy/process-editor-inscription-protocol@14.0.3-next.2508.b0f7552b': {}
 
-  '@axonivy/process-editor-inscription-view@14.0.3-next.2508.b0f7552b(69b57264f4f0389aa654ca9041477983)':
+  '@axonivy/process-editor-inscription-view@14.0.3-next.2508.b0f7552b(patch_hash=d5ba23d073f315ddb98350a57484a78a2d2c0f9aeca78278a625a51e1e58f525)(69b57264f4f0389aa654ca9041477983)':
     dependencies:
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
       '@axonivy/process-editor-inscription-core': 14.0.3-next.2508.b0f7552b(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)
@@ -5903,7 +5904,7 @@ snapshots:
       '@axonivy/process-editor': 14.0.3-next.2508.b0f7552b(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(inversify@6.2.2(reflect-metadata@0.2.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(reflect-metadata@0.2.2)(snabbdom@3.5.1)
       '@axonivy/process-editor-inscription-core': 14.0.3-next.2508.b0f7552b(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)
       '@axonivy/process-editor-inscription-protocol': 14.0.3-next.2508.b0f7552b
-      '@axonivy/process-editor-inscription-view': 14.0.3-next.2508.b0f7552b(69b57264f4f0389aa654ca9041477983)
+      '@axonivy/process-editor-inscription-view': 14.0.3-next.2508.b0f7552b(patch_hash=d5ba23d073f315ddb98350a57484a78a2d2c0f9aeca78278a625a51e1e58f525)(69b57264f4f0389aa654ca9041477983)
       '@axonivy/process-editor-protocol': 14.0.3-next.2508.b0f7552b(inversify@6.2.2(reflect-metadata@0.2.2))
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
       '@eclipse-glsp/client': 2.7.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)

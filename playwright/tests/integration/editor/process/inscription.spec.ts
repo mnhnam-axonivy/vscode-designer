@@ -460,6 +460,17 @@ test('Create Offline Dialog', async ({ wsPage }) => {
   await expect(dialogField).toHaveValue(`prebuiltProject.${userDialogName}:start(prebuiltProject.Data)`);
 });
 
+test('Program configuration maps the fields of the selected value', async ({ wsPage }) => {
+  const processEditor = new ProcessEditor(wsPage, actionsProcess);
+  await processEditor.open();
+  const inscriptionView = await processEditor.openInscriptionView(`${actionsProcessPID}-f16`);
+  await inscriptionView.openInscriptionTab('Configuration');
+  await expect(inscriptionView.parent.getByText('The process data each input reads.')).toBeVisible();
+  const mapping = inscriptionView.parent.getByRole('table');
+  await expect(mapping.getByText('amount', { exact: true })).toBeVisible();
+  await expect(inscriptionView.parent.getByText('customer', { exact: true })).toBeHidden();
+});
+
 test.describe('Open config actions', () => {
   const expectToHaveNoSelection = async (rows: Locator) => {
     for (let i = 0; i < (await rows.count()); i++) {

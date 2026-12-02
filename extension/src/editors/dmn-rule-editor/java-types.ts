@@ -1,4 +1,4 @@
-import type { DmnType } from './dmn-generator';
+import type { DmnType } from './dmn/dmn-generator';
 
 const withPackage = (javaPackage: string, names: string[]) => names.flatMap(name => [name, `${javaPackage}.${name}`]);
 

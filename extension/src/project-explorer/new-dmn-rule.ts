@@ -3,7 +3,7 @@ import path from 'path';
 import { l10n, Uri, workspace } from 'vscode';
 import { executeCommand } from '../base/commands';
 import { logErrorMessage } from '../base/logging-util';
-import { generateDmn } from '../editors/dmn-rule-editor/dmn-generator';
+import { generateDmn } from '../editors/dmn-rule-editor/dmn/dmn-generator';
 import { type AddCommandSelectionContext } from './ivy-project-explorer';
 import {
   type InputStep,
@@ -23,7 +23,6 @@ interface NewDmnRuleState extends MSStateBase {
 
 const DMN_FOLDER = 'dmn';
 
-/** The panel to choose the inputs and outputs exists once the engine is started: before, the new file opens as it is. */
 const openDmnRuleEditor = async (uri: Uri, model: string, projectPath: string) => {
   try {
     await executeCommand('ivyEditor.openDmnRuleEditor', uri, model, projectPath);

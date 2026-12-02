@@ -8,7 +8,7 @@ import { extensionLogOutputChannel } from '../../base/extension-output-channel';
 import { IvyEngineManager } from '../../engine/engine-manager';
 import { InitializeConnectionRequest, WebviewReadyNotification } from '../notification-helper';
 import { WebSocketForwarder } from '../websocket-forwarder';
-import { type DmnField, generateDmn } from './dmn-generator';
+import { type DmnField, generateDmn } from './dmn/dmn-generator';
 import { dmnTypeOf, SUPPORTED_JAVA_TYPES } from './java-types';
 
 // keep in sync with webviews/dmn-rule-editor/src/protocol.ts

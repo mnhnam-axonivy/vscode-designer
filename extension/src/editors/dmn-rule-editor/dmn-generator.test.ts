@@ -1,6 +1,7 @@
 import { XMLValidator } from 'fast-xml-parser';
 import { expect, test } from 'vitest';
-import { columnNames, decisionName, type DmnField, type DmnType, generateDmn } from './dmn-generator';
+import { type DmnField, type DmnType, generateDmn } from './dmn-generator';
+import { columnNames, decisionName } from './dmn-names';
 
 const field = (dataClass: string, name: string, type: DmnType = 'number'): DmnField => ({ dataClass, name, type });
 const column = (name: string) => ({ name, type: 'number' as const });

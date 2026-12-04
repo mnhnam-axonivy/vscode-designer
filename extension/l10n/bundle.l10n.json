@@ -364,5 +364,6 @@
   "The selected dialog form does not belong to an Axon Ivy project: {0}": "The selected dialog form does not belong to an Axon Ivy project: {0}",
   "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.": "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.",
   "The Axon Ivy Engine is not running yet.": "The Axon Ivy Engine is not running yet.",
-  "The Axon Ivy Engine does not know the project {0} yet.": "The Axon Ivy Engine does not know the project {0} yet."
+  "The Axon Ivy Engine does not know the project {0} yet.": "The Axon Ivy Engine does not know the project {0} yet.",
+  "The element {0} is not a program element that can be changed.": "The element {0} is not a program element that can be changed."
 }

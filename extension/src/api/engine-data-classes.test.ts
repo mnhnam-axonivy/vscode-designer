@@ -1,6 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
 import type { ProjectBean } from '../engine/api/generated/client';
-import { engineDataClasses, engineProject, readDataClasses, type InscriptionRequest } from './engine-data-classes';
+import { engineDataClasses, engineProject, readDataClasses } from './engine-data-classes';
+import type { InscriptionRequest } from './inscription-connection';
 
 // the connection to the engine is not opened here; its module would open the log of the extension
 vi.mock('../engine/ws-client', () => ({ createWebSocket: vi.fn(), toSocketConnection: vi.fn() }));

@@ -1,8 +1,7 @@
-import { createMessageConnection } from '@axonivy/jsonrpc';
 import path from 'path';
 import { l10n } from 'vscode';
 import type { ProjectBean } from '../engine/api/generated/client';
-import { createWebSocket, toSocketConnection } from '../engine/ws-client';
+import { runningEngine, withInscription, type Engine, type InscriptionRequest } from './inscription-connection';
 
 /** A field of a data class, its type as the data class editor names it, e.g. String, BigDecimal or List<com.acme.Line>. */
 export type DataClassField = { name: string; type: string; simpleType: string; description: string };
@@ -14,19 +13,11 @@ export type DataClassField = { name: string; type: string; simpleType: string; d
  */
 export type DataClass = { name: string; fullQualifiedName: string; packageName: string; path: string; fields: DataClassField[] };
 
-/** The running engine: the web socket of its editors and its projects. */
-export type Engine = { websocketUrl: URL; projects: () => Promise<ProjectBean[]> };
-
 // requests of the inscription server, see @axonivy/process-editor-inscription-protocol
 type InscriptionContext = { app: string; project: string };
 type DataclassType = Omit<DataClass, 'fields'>;
 type Variable = { attribute: string; type: string; simpleType: string; description: string };
 type VariableInfo = { variables: Variable[]; types: Record<string, Variable[]> };
-
-/** A request to the inscription server of the engine. */
-export type InscriptionRequest = <T>(method: string, params?: unknown) => Promise<T>;
-
-const INSCRIPTION_ENDPOINT = 'ivy-inscription-lsp';
 
 const samePath = (first: string, second: string) => {
   const [one, other] = [path.resolve(first), path.resolve(second)];
@@ -57,40 +48,12 @@ export const readDataClasses = async (request: InscriptionRequest, context: Insc
   );
 };
 
-/** A connection to the inscription server for the requests of one call, as the process editor opens it. */
-const withInscription = async <T>(websocketUrl: URL, run: (request: InscriptionRequest) => Promise<T>) => {
-  const url = new URL(INSCRIPTION_ENDPOINT, websocketUrl);
-  const webSocket = createWebSocket(url);
-  await new Promise<void>((resolve, reject) => {
-    webSocket.addEventListener('open', () => resolve(), { once: true });
-    webSocket.addEventListener(
-      'error',
-      () => reject(new Error(l10n.t('Cannot connect to the inscription server of the Axon Ivy Engine at {0}.', url.toString()))),
-      { once: true }
-    );
-  });
-  const { reader, writer } = toSocketConnection(webSocket);
-  const connection = createMessageConnection(reader, writer);
-  connection.listen();
-  try {
-    await connection.sendRequest('initialize');
-    return await run(<R>(method: string, params?: unknown) =>
-      params === undefined ? connection.sendRequest<R>(method) : connection.sendRequest<R>(method, params)
-    );
-  } finally {
-    connection.dispose();
-    webSocket.close(1000);
-  }
-};
-
 /** @throws while the engine does not run or does not know the project */
 export const engineDataClasses = async (engine: Engine | undefined, projectDirectory: string) => {
-  if (!engine) {
-    throw new Error(l10n.t('The Axon Ivy Engine is not running yet.'));
-  }
-  const context = engineProject(await engine.projects(), projectDirectory);
+  const running = runningEngine(engine);
+  const context = engineProject(await running.projects(), projectDirectory);
   if (!context) {
     throw new Error(l10n.t('The Axon Ivy Engine does not know the project {0} yet.', projectDirectory));
   }
-  return withInscription(engine.websocketUrl, request => readDataClasses(request, context));
+  return withInscription(running.websocketUrl, request => readDataClasses(request, context));
 };

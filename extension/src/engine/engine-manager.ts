@@ -2,7 +2,7 @@ import path from 'path';
 import type { ExtensionContext } from 'vscode';
 import { commands, l10n, Uri, window } from 'vscode';
 import { DidChangeWatchedFilesNotification } from 'vscode-languageserver-protocol';
-import { setEngineWebSocketUrl } from '../api/designer-api';
+import { setEngine } from '../api/designer-api';
 import { executeCommand } from '../base/commands';
 import { config } from '../base/configurations';
 import { JavaClassPathReader } from '../base/java-class-path-reader';
@@ -148,7 +148,8 @@ export class IvyEngineManager {
     let devContextPath = this.ivyEngineApi.devContextPath;
     devContextPath += devContextPath.endsWith('/') ? '' : '/';
     this.websocketUrl = new URL(devContextPath, toWebSocketUrl(this.resolvedEngineUrl));
-    setEngineWebSocketUrl(this.websocketUrl);
+    const ivyEngineApi = this.ivyEngineApi;
+    setEngine({ websocketUrl: this.websocketUrl, projects: () => ivyEngineApi.projects() });
     WebIdeWebSocketProvider(this.websocketUrl);
     await IvyDiagnostics.instance.refresh();
   }

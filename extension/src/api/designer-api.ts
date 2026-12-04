@@ -1,4 +1,7 @@
 import { EventEmitter, type Event } from 'vscode';
+import { engineDataClasses, type DataClass, type Engine } from './engine-data-classes';
+
+export type { DataClass, DataClassField } from './engine-data-classes';
 
 /** An element of a process, as the inscription of the engine knows it, and the process file it is in. */
 export type ProcessElement = {
@@ -21,18 +24,27 @@ export interface DesignerApi {
    *          undefined until the engine runs
    */
   engineWebSocketUrl(): string | undefined;
+  /**
+   * The data classes of a project and of the projects it requires, as the engine compiled them: with their fields, of
+   * the types the data class editor shows.
+   *
+   * @param projectDirectory the directory of the project
+   * @throws while the engine does not run or does not know the project
+   */
+  dataClasses(projectDirectory: string): Promise<DataClass[]>;
 }
 
 const selectedElementEmitter = new EventEmitter<ProcessElement | undefined>();
-let webSocketUrl: URL | undefined;
+let engine: Engine | undefined;
 
 export const designerApi: DesignerApi = {
   onDidChangeSelectedElement: selectedElementEmitter.event,
-  engineWebSocketUrl: () => webSocketUrl?.toString()
+  engineWebSocketUrl: () => engine?.websocketUrl.toString(),
+  dataClasses: projectDirectory => engineDataClasses(engine, projectDirectory)
 };
 
 export const fireSelectedElement = (element: ProcessElement | undefined) => selectedElementEmitter.fire(element);
 
-export const setEngineWebSocketUrl = (url: URL) => {
-  webSocketUrl = url;
+export const setEngine = (running: Engine) => {
+  engine = running;
 };

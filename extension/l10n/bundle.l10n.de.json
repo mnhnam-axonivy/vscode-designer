@@ -361,5 +361,8 @@
   "The action cannot be performed because the workspace is locked.": "Die Aktion kann nicht ausgeführt werden, da der Arbeitsbereich gesperrt ist.",
   "Dependency '{0}' is available in multiple versions: {1}": "Abhängigkeit '{0}' ist in mehreren Versionen verfügbar: {1}",
   "The selected dialog form does not belong to an Axon Ivy project: {0}": "Das ausgewählte Dialogformular gehört zu keinem Axon Ivy-Projekt: {0}",
-  "Dialog Form converted to JSF:\n- View: '{0}'\n- Removed Form: '{1}'": "Dialogformular in JSF konvertiert:\n- Ansicht: „{0}“\n- Gelöschtes Formular: „{1}“"
+  "Dialog Form converted to JSF:\n- View: '{0}'\n- Removed Form: '{1}'": "Dialogformular in JSF konvertiert:\n- Ansicht: „{0}“\n- Gelöschtes Formular: „{1}“",
+  "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.": "Keine Verbindung zum Inscription-Server der Axon Ivy Engine unter {0}.",
+  "The Axon Ivy Engine is not running yet.": "Die Axon Ivy Engine läuft noch nicht.",
+  "The Axon Ivy Engine does not know the project {0} yet.": "Die Axon Ivy Engine kennt das Projekt {0} noch nicht."
 }

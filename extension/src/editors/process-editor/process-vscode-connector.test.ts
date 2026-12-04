@@ -5,12 +5,15 @@ import { ProcessVscodeConnector } from './process-vscode-connector';
 const mocks = vi.hoisted(() => ({
   parseUri: vi.fn(),
   convertIarUri: vi.fn(),
-  executeCommand: vi.fn()
+  executeCommand: vi.fn(),
+  fireSelectedElement: vi.fn(),
+  selectionListener: undefined as ((selection: { selectedElementsIDs: string[] }) => void) | undefined
 }));
 
 vi.mock('vscode', () => ({
   EventEmitter: class {
     event = vi.fn();
+    fire = vi.fn();
   },
   Uri: { parse: mocks.parseUri },
   commands: { executeCommand: mocks.executeCommand },
@@ -21,7 +24,9 @@ vi.mock('@eclipse-glsp/vscode-integration', () => ({
   GlspVscodeConnector: class {
     clientMap = new Map();
     disposables = [];
-    onSelectionUpdate() {}
+    onSelectionUpdate(listener: (selection: { selectedElementsIDs: string[] }) => void) {
+      mocks.selectionListener = listener;
+    }
   },
   MessageOrigin: { SERVER: 'SERVER' }
 }));
@@ -44,6 +49,7 @@ vi.mock('./process-breakpoint-handler', () => ({
   }
 }));
 vi.mock('./process-editor-provider', () => ({ default: { viewType: 'ivy.glspDiagram' } }));
+vi.mock('../../api/designer-api', () => ({ fireSelectedElement: mocks.fireSelectedElement }));
 
 class TestConnector extends ProcessVscodeConnector {
   navigate(message: ActionMessage<NavigateToExternalTargetAction>) {
@@ -94,4 +100,25 @@ test('keeps process navigation unchanged for IAR targets', () => {
 
   expect(mocks.convertIarUri).not.toHaveBeenCalled();
   expect(mocks.executeCommand).toHaveBeenCalledWith('vscode.openWith', processUri, 'ivy.glspDiagram');
+});
+
+test('shares the selected element of the active process editor, with its process file', () => {
+  const connector = new TestConnector({} as never);
+  connector['clientMap'].set('client', {
+    app: 'designer',
+    project: 'rule-engine-demo',
+    document: { uri: { toString: () => 'file:///rule-engine-demo/processes/InvoicePricing.p.json' } },
+    webviewEndpoint: { webviewPanel: { active: true } }
+  } as never);
+
+  mocks.selectionListener?.({ selectedElementsIDs: ['19A2B6F8D1C4E3A7-f3'] });
+  expect(mocks.fireSelectedElement).toHaveBeenCalledWith({
+    app: 'designer',
+    project: 'rule-engine-demo',
+    pid: '19A2B6F8D1C4E3A7-f3',
+    uri: 'file:///rule-engine-demo/processes/InvoicePricing.p.json'
+  });
+
+  mocks.selectionListener?.({ selectedElementsIDs: [] });
+  expect(mocks.fireSelectedElement).toHaveBeenLastCalledWith(undefined);
 });

@@ -1,13 +1,5 @@
 import { EventEmitter, type Event } from 'vscode';
-
-/** An element of a process, as the inscription of the engine knows it, and the process file it is in. */
-export type ProcessElement = {
-  app: string;
-  project: string;
-  pid: string;
-  /** The URI of the .p.json file of the process. */
-  uri: string;
-};
+import type { SelectedElement } from '../base/process-editor-connector';
 
 /**
  * What other extensions can use, as the exports of this extension:
@@ -15,13 +7,13 @@ export type ProcessElement = {
  */
 export interface DesignerApi {
   /** Fires when the selection of the active process editor changes: its first selected element, or undefined. */
-  onDidChangeSelectedElement: Event<ProcessElement | undefined>;
+  onDidChangeSelectedElement: Event<SelectedElement>;
 }
 
-const selectedElementEmitter = new EventEmitter<ProcessElement | undefined>();
+const selectedElementEmitter = new EventEmitter<SelectedElement>();
 
 export const designerApi: DesignerApi = {
   onDidChangeSelectedElement: selectedElementEmitter.event
 };
 
-export const fireSelectedElement = (element: ProcessElement | undefined) => selectedElementEmitter.fire(element);
+export const fireSelectedElement = (element: SelectedElement) => selectedElementEmitter.fire(element);

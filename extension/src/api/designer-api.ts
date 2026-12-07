@@ -16,23 +16,12 @@ export type ProcessElement = {
 export interface DesignerApi {
   /** Fires when the selection of the active process editor changes: its first selected element, or undefined. */
   onDidChangeSelectedElement: Event<ProcessElement | undefined>;
-  /**
-   * @returns the web socket URL of the engine, e.g. for its inscription server at <code>ivy-inscription-lsp</code>;
-   *          undefined until the engine runs
-   */
-  engineWebSocketUrl(): string | undefined;
 }
 
 const selectedElementEmitter = new EventEmitter<ProcessElement | undefined>();
-let webSocketUrl: URL | undefined;
 
 export const designerApi: DesignerApi = {
-  onDidChangeSelectedElement: selectedElementEmitter.event,
-  engineWebSocketUrl: () => webSocketUrl?.toString()
+  onDidChangeSelectedElement: selectedElementEmitter.event
 };
 
 export const fireSelectedElement = (element: ProcessElement | undefined) => selectedElementEmitter.fire(element);
-
-export const setEngineWebSocketUrl = (url: URL) => {
-  webSocketUrl = url;
-};

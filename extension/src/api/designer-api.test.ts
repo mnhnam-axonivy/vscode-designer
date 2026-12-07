@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import { designerApi, fireSelectedElement, setEngineWebSocketUrl } from './designer-api';
+import { designerApi, fireSelectedElement } from './designer-api';
 
 vi.mock('vscode', () => ({
   EventEmitter: class<T> {
@@ -23,10 +23,4 @@ test('tells other extensions which process element is selected', () => {
   fireSelectedElement(element);
 
   expect(selected.mock.calls).toEqual([[element], [undefined]]);
-});
-
-test('knows the web socket URL of the engine once it runs', () => {
-  expect(designerApi.engineWebSocketUrl()).toBeUndefined();
-  setEngineWebSocketUrl(new URL('ws://localhost:8081/~Developer-designer/'));
-  expect(designerApi.engineWebSocketUrl()).toBe('ws://localhost:8081/~Developer-designer/');
 });

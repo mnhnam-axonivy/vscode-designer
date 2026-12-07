@@ -31,7 +31,6 @@ let localMcpServer: LocalMcpServer;
 let localMcpStartup: Promise<void> | undefined;
 export const messenger = new Messenger({ ignoreHiddenViews: false });
 
-/** The diagnostics of vscode-messenger, and what other extensions can use, see {@link DesignerApi}. */
 export async function activate(context: ExtensionContext): Promise<MessengerDiagnostic & DesignerApi> {
   StatusBar.init(context);
   StatusBar.overrideStatusBar({

@@ -106,17 +106,17 @@ test('shares the selected element of the active process editor, with its process
   const connector = new TestConnector({} as never);
   connector['clientMap'].set('client', {
     app: 'designer',
-    project: 'rule-engine-demo',
-    document: { uri: { toString: () => 'file:///rule-engine-demo/processes/InvoicePricing.p.json' } },
+    project: 'project',
+    document: { uri: { toString: () => 'file:///workspace/project/processes/Process.p.json' } },
     webviewEndpoint: { webviewPanel: { active: true } }
   } as never);
 
-  mocks.selectionListener?.({ selectedElementsIDs: ['19A2B6F8D1C4E3A7-f3'] });
+  mocks.selectionListener?.({ selectedElementsIDs: ['0123456789ABCDEF-f3'] });
   expect(mocks.fireSelectedElement).toHaveBeenCalledWith({
     app: 'designer',
-    project: 'rule-engine-demo',
-    pid: '19A2B6F8D1C4E3A7-f3',
-    uri: 'file:///rule-engine-demo/processes/InvoicePricing.p.json'
+    project: 'project',
+    pid: '0123456789ABCDEF-f3',
+    uri: 'file:///workspace/project/processes/Process.p.json'
   });
 
   mocks.selectionListener?.({ selectedElementsIDs: [] });

@@ -20,11 +20,6 @@ export interface DesignerApi {
   /** Fires when the selection of the active process editor changes: its first selected element, or undefined. */
   onDidChangeSelectedElement: Event<ProcessElement | undefined>;
   /**
-   * @returns the web socket URL of the engine, e.g. for its inscription server at <code>ivy-inscription-lsp</code>;
-   *          undefined until the engine runs
-   */
-  engineWebSocketUrl(): string | undefined;
-  /**
    * The data classes of a project and of the projects it requires, as the engine compiled them: with their fields, of
    * the types the data class editor shows.
    *
@@ -39,7 +34,6 @@ let engine: Engine | undefined;
 
 export const designerApi: DesignerApi = {
   onDidChangeSelectedElement: selectedElementEmitter.event,
-  engineWebSocketUrl: () => engine?.websocketUrl.toString(),
   dataClasses: projectDirectory => engineDataClasses(engine, projectDirectory)
 };
 

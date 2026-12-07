@@ -29,11 +29,9 @@ test('tells other extensions which process element is selected', () => {
   expect(selected.mock.calls).toEqual([[element], [undefined]]);
 });
 
-test('knows the web socket URL and the data classes of the engine once it runs', async () => {
-  expect(designerApi.engineWebSocketUrl()).toBeUndefined();
+test('knows the data classes of the engine once it runs', async () => {
   await expect(designerApi.dataClasses('/work/designer/demo')).rejects.toThrow('The Axon Ivy Engine is not running yet.');
 
   setEngine({ websocketUrl: new URL('ws://localhost:8081/~Developer-designer/'), projects: async () => [] });
-  expect(designerApi.engineWebSocketUrl()).toBe('ws://localhost:8081/~Developer-designer/');
   await expect(designerApi.dataClasses('/work/designer/demo')).rejects.toThrow('The Axon Ivy Engine does not know the project {0} yet.');
 });

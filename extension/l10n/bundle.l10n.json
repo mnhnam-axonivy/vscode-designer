@@ -361,5 +361,10 @@
   "Template": "Template",
   "{0} created successfully:\n- View: '{1}'\n- Data class: '{2}'\n- Process: '{3}'": "{0} created successfully:\n- View: '{1}'\n- Data class: '{2}'\n- Process: '{3}'",
   "Dialog Form converted to JSF:\n- View: '{0}'\n- Removed Form: '{1}'": "Dialog Form converted to JSF:\n- View: '{0}'\n- Removed Form: '{1}'",
-  "The selected dialog form does not belong to an Axon Ivy project: {0}": "The selected dialog form does not belong to an Axon Ivy project: {0}"
+  "The selected dialog form does not belong to an Axon Ivy project: {0}": "The selected dialog form does not belong to an Axon Ivy project: {0}",
+  "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.": "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.",
+  "The Axon Ivy Engine is not running yet.": "The Axon Ivy Engine is not running yet.",
+  "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.": "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.",
+  "The inscription server of the Axon Ivy Engine closed the connection.": "The inscription server of the Axon Ivy Engine closed the connection.",
+  "The Axon Ivy Designer has no API version {0}.": "The Axon Ivy Designer has no API version {0}."
 }

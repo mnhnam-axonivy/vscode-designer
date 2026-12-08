@@ -1,6 +1,6 @@
 import { l10n } from 'vscode';
 import { refreshInscriptions } from '../editors/process-editor/inscription-refresh';
-import { runningEngine, withInscription, type Engine, type InscriptionRequest } from './inscription-connection';
+import { runningEngine, withInscription, type InscriptionRequest } from './inscription-connection';
 
 type ElementContext = { app: string; project: string; pid: string };
 
@@ -55,18 +55,18 @@ const PROGRAM_EDITOR = 'userConfig';
 export const readProcessData = (request: InscriptionRequest, element: ElementContext) =>
   request<ProcessData>('meta/scripting/in', { context: context(element), location: PROGRAM_EDITOR });
 
-export const programConfig = (engine: Engine | undefined, element: ElementContext) =>
-  withInscription(runningEngine(engine).websocketUrl, request => readProgramConfig(request, element));
+export const programConfig = (websocketUrl: URL | undefined, element: ElementContext) =>
+  withInscription(runningEngine(websocketUrl), request => readProgramConfig(request, element));
 
 export const saveProgramConfig = async (
-  engine: Engine | undefined,
+  websocketUrl: URL | undefined,
   element: ElementContext,
   values: Record<string, string | undefined>
 ) => {
-  const messages = await withInscription(runningEngine(engine).websocketUrl, request => writeProgramConfig(request, element, values));
+  const messages = await withInscription(runningEngine(websocketUrl), request => writeProgramConfig(request, element, values));
   refreshInscriptions();
   return messages;
 };
 
-export const processData = (engine: Engine | undefined, element: ElementContext) =>
-  withInscription(runningEngine(engine).websocketUrl, request => readProcessData(request, element));
+export const processData = (websocketUrl: URL | undefined, element: ElementContext) =>
+  withInscription(runningEngine(websocketUrl), request => readProcessData(request, element));

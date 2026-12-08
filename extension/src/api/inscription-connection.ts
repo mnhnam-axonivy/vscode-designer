@@ -1,19 +1,16 @@
 import { createMessageConnection } from '@axonivy/jsonrpc';
 import { l10n } from 'vscode';
-import type { ProjectBean } from '../engine/api/generated/client';
 import { createWebSocket, toSocketConnection } from '../engine/ws-client';
-
-export type Engine = { websocketUrl: URL; projects: () => Promise<ProjectBean[]> };
 
 export type InscriptionRequest = <T>(method: string, params?: unknown) => Promise<T>;
 
 const INSCRIPTION_ENDPOINT = 'ivy-inscription-lsp';
 
-export const runningEngine = (engine: Engine | undefined) => {
-  if (!engine) {
+export const runningEngine = (websocketUrl: URL | undefined) => {
+  if (!websocketUrl) {
     throw new Error(l10n.t('The Axon Ivy Engine is not running yet.'));
   }
-  return engine;
+  return websocketUrl;
 };
 
 export const withInscription = async <T>(websocketUrl: URL, run: (request: InscriptionRequest) => Promise<T>) => {

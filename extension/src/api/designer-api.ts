@@ -1,7 +1,6 @@
 import { EventEmitter, type Event } from 'vscode';
 import type { ElementId, SelectedElement } from '../base/process-editor-connector';
-import { engineDataClasses, type DataClass } from './engine-data-classes';
-import type { Engine } from './inscription-connection';
+import { engineDataClasses, type DataClass, type ProjectContext } from './engine-data-classes';
 import {
   processData,
   programConfig,
@@ -11,30 +10,30 @@ import {
   type ValidationMessage
 } from './program-elements';
 
-export type { DataClass, DataClassField } from './engine-data-classes';
+export type { DataClass, DataClassField, ProjectContext } from './engine-data-classes';
 export type { ProcessData, ProgramConfig, ValidationMessage } from './program-elements';
 
 export interface DesignerApi {
   onDidChangeSelectedElement: Event<SelectedElement>;
-  dataClasses(projectDirectory: string): Promise<DataClass[]>;
+  dataClasses(context: ProjectContext): Promise<DataClass[]>;
   programConfig(element: ElementId): Promise<ProgramConfig | undefined>;
   saveProgramConfig(element: ElementId, values: Record<string, string | undefined>): Promise<ValidationMessage[]>;
   processData(element: ElementId): Promise<ProcessData>;
 }
 
 const selectedElementEmitter = new EventEmitter<SelectedElement>();
-let engine: Engine | undefined;
+let websocketUrl: URL | undefined;
 
 export const designerApi: DesignerApi = {
   onDidChangeSelectedElement: selectedElementEmitter.event,
-  dataClasses: projectDirectory => engineDataClasses(engine, projectDirectory),
-  programConfig: element => programConfig(engine, element),
-  saveProgramConfig: (element, values) => saveProgramConfig(engine, element, values),
-  processData: element => processData(engine, element)
+  dataClasses: context => engineDataClasses(websocketUrl, context),
+  programConfig: element => programConfig(websocketUrl, element),
+  saveProgramConfig: (element, values) => saveProgramConfig(websocketUrl, element, values),
+  processData: element => processData(websocketUrl, element)
 };
 
 export const fireSelectedElement = (element: SelectedElement) => selectedElementEmitter.fire(element);
 
-export const setEngine = (running: Engine) => {
-  engine = running;
+export const setEngine = (url: URL) => {
+  websocketUrl = url;
 };

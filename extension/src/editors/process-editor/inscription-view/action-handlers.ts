@@ -1,8 +1,7 @@
 import type { InscriptionActionArgs, InscriptionNotificationTypes } from '@axonivy/process-editor-inscription-protocol';
-import { l10n, type Uri } from 'vscode';
+import { l10n } from 'vscode';
 import { logWarningMessage } from '../../../base/logging-util';
 import { isAction, noUnknownAction } from '../../notification-helper';
-import { handleExtensionAction } from './extension-action';
 import { handleNewProcess } from './new-process';
 import { handleNewHtmlDialog } from './new-user-dialog';
 import { handleNewAction, handleOpenAction } from './open-action';
@@ -11,7 +10,7 @@ import { handleOpenProgram } from './open-program';
 
 export type SendInscriptionNotification = (type: keyof InscriptionNotificationTypes) => void;
 
-export const handleActionLocal = (msg: unknown, sendInscriptionNotification: SendInscriptionNotification, process: Uri) => {
+export const handleActionLocal = (msg: unknown, sendInscriptionNotification: SendInscriptionNotification) => {
   if (isAction<InscriptionActionArgs>(msg)) {
     switch (msg.params.actionId) {
       case 'openPage':
@@ -51,9 +50,6 @@ export const handleActionLocal = (msg: unknown, sendInscriptionNotification: Sen
         break;
       case 'newProgram':
         logWarningMessage(l10n.t("Action '{0}' is not yet implemented.", msg.params.actionId));
-        break;
-      case 'extensionAction':
-        handleExtensionAction(msg.params, process);
         break;
       default:
         noUnknownAction(msg.params.actionId);

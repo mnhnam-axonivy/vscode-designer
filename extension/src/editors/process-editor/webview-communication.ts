@@ -113,12 +113,7 @@ class InscriptionWebSocketForwarder extends WebSocketForwarder {
 
   readonly javaCompletion: JavaProvider;
 
-  constructor(
-    websocketUrl: URL,
-    messenger: Messenger,
-    messageParticipant: MessageParticipant,
-    private readonly document: CustomDocument
-  ) {
+  constructor(websocketUrl: URL, messenger: Messenger, messageParticipant: MessageParticipant, document: CustomDocument) {
     super(websocketUrl, 'ivy-inscription-lsp', messenger, messageParticipant, InscriptionWebSocketMessage);
     this.sendInscriptionNotification = (type: string) =>
       this.messenger.sendNotification(this.notificationType, this.messageParticipant, JSON.stringify({ method: type }));
@@ -137,7 +132,7 @@ class InscriptionWebSocketForwarder extends WebSocketForwarder {
   }
 
   protected override handleClientMessage(message: unknown) {
-    const handled = handleActionLocal(message, this.sendInscriptionNotification, this.document.uri);
+    const handled = handleActionLocal(message, this.sendInscriptionNotification);
     if (handled) {
       return;
     }

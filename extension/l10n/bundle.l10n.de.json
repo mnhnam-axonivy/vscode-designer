@@ -364,7 +364,5 @@
   "Dialog Form converted to JSF:\n- View: '{0}'\n- Removed Form: '{1}'": "Dialogformular in JSF konvertiert:\n- Ansicht: „{0}“\n- Gelöschtes Formular: „{1}“",
   "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.": "Keine Verbindung zum Inscription-Server der Axon Ivy Engine unter {0}.",
   "The Axon Ivy Engine is not running yet.": "Die Axon Ivy Engine läuft noch nicht.",
-  "The element {0} is not a program element that can be changed.": "Das Element {0} ist kein Programmelement, das geändert werden kann.",
-  "The extension {0} has no command {1}.": "Die Erweiterung {0} hat keinen Befehl {1}.",
-  "The command {0} failed: {1}": "Der Befehl {0} ist fehlgeschlagen: {1}"
+  "The element {0} is not a program element that can be changed.": "Das Element {0} ist kein Programmelement, das geändert werden kann."
 }

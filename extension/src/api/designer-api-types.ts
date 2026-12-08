@@ -15,6 +15,9 @@ export type ElementId = { app: string; project: string; pid: string };
 /** The configuration of a program element: its Java class and the values of its editor, by their keys. */
 export type ProgramConfig = { javaClass: string; userConfig: Record<string, string>; readonly: boolean };
 
+/** A message of the engine about an element. */
+export type ValidationMessage = { severity: string; message: string; path: string; code: string };
+
 /** A variable or a field, as the fields of an inscription offer it; the type is its full name, e.g. List<com.acme.Line>. */
 export type ProcessDataField = { attribute: string; type: string; simpleType: string; description: string };
 
@@ -27,6 +30,17 @@ export interface DesignerApi {
    * @throws while the engine does not run
    */
   programConfig(element: ElementId): Promise<ProgramConfig | undefined>;
+
+  /**
+   * Changes values of the configuration of a program element, as an edit in its inscription does: the engine changes
+   * the element, and the editor of its process shows the change, not saved yet. An empty value, also one of only
+   * whitespace, removes its key, where an edit in the inscription keeps an empty value; the other keys keep their values.
+   *
+   * @returns the messages of the engine about the element after the change
+   * @throws while no editor has the process of the element open, for an element that is no program element or cannot
+   * be changed, or while the engine does not run
+   */
+  updateProgramConfig(element: ElementId, values: Record<string, string | undefined>): Promise<ValidationMessage[]>;
 
   /**
    * @returns the process data an element reads, as the fields of its inscription offer it

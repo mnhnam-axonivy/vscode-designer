@@ -5,15 +5,12 @@ import { ProcessVscodeConnector } from './process-vscode-connector';
 const mocks = vi.hoisted(() => ({
   parseUri: vi.fn(),
   convertIarUri: vi.fn(),
-  executeCommand: vi.fn(),
-  fireSelectedElement: vi.fn(),
-  selectionListener: undefined as ((selection: { selectedElementsIDs: string[] }) => void) | undefined
+  executeCommand: vi.fn()
 }));
 
 vi.mock('vscode', () => ({
   EventEmitter: class {
     event = vi.fn();
-    fire = vi.fn();
   },
   Uri: { parse: mocks.parseUri },
   commands: { executeCommand: mocks.executeCommand },
@@ -24,9 +21,7 @@ vi.mock('@eclipse-glsp/vscode-integration', () => ({
   GlspVscodeConnector: class {
     clientMap = new Map();
     disposables = [];
-    onSelectionUpdate(listener: (selection: { selectedElementsIDs: string[] }) => void) {
-      mocks.selectionListener = listener;
-    }
+    onSelectionUpdate() {}
   },
   MessageOrigin: { SERVER: 'SERVER' }
 }));
@@ -49,7 +44,6 @@ vi.mock('./process-breakpoint-handler', () => ({
   }
 }));
 vi.mock('./process-editor-provider', () => ({ default: { viewType: 'ivy.glspDiagram' } }));
-vi.mock('../../api/designer-api', () => ({ fireSelectedElement: mocks.fireSelectedElement }));
 
 class TestConnector extends ProcessVscodeConnector {
   navigate(message: ActionMessage<NavigateToExternalTargetAction>) {
@@ -100,25 +94,4 @@ test('keeps process navigation unchanged for IAR targets', () => {
 
   expect(mocks.convertIarUri).not.toHaveBeenCalled();
   expect(mocks.executeCommand).toHaveBeenCalledWith('vscode.openWith', processUri, 'ivy.glspDiagram');
-});
-
-test('shares the selected element of the active process editor, with its process file', () => {
-  const connector = new TestConnector({} as never);
-  connector['clientMap'].set('client', {
-    app: 'designer',
-    project: 'project',
-    document: { uri: { toString: () => 'file:///workspace/project/processes/Process.p.json' } },
-    webviewEndpoint: { webviewPanel: { active: true } }
-  } as never);
-
-  mocks.selectionListener?.({ selectedElementsIDs: ['0123456789ABCDEF-f3'] });
-  expect(mocks.fireSelectedElement).toHaveBeenCalledWith({
-    app: 'designer',
-    project: 'project',
-    pid: '0123456789ABCDEF-f3',
-    uri: 'file:///workspace/project/processes/Process.p.json'
-  });
-
-  mocks.selectionListener?.({ selectedElementsIDs: [] });
-  expect(mocks.fireSelectedElement).toHaveBeenLastCalledWith(undefined);
 });

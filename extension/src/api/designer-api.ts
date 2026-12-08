@@ -1,12 +1,7 @@
 import { EventEmitter, type Event } from 'vscode';
 import type { SelectedElement } from '../base/process-editor-connector';
 
-/**
- * What other extensions can use, as the exports of this extension:
- * <code>extensions.getExtension('axonivy.vscode-designer-14')?.exports</code>.
- */
 export interface DesignerApi {
-  /** Fires when the selection of the active process editor changes: its first selected element, or undefined. */
   onDidChangeSelectedElement: Event<SelectedElement>;
 }
 

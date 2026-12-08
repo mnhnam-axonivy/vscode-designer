@@ -364,5 +364,7 @@
   "The selected dialog form does not belong to an Axon Ivy project: {0}": "The selected dialog form does not belong to an Axon Ivy project: {0}",
   "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.": "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.",
   "The Axon Ivy Engine is not running yet.": "The Axon Ivy Engine is not running yet.",
-  "The element {0} is not a program element that can be changed.": "The element {0} is not a program element that can be changed."
+  "The element {0} is not a program element that can be changed.": "The element {0} is not a program element that can be changed.",
+  "The extension {0} has no command {1}.": "The extension {0} has no command {1}.",
+  "The command {0} failed: {1}": "The command {0} failed: {1}"
 }

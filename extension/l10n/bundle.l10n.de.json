@@ -368,5 +368,7 @@
   "Open the process of the element {0} in its editor to change the element.": "Öffnen Sie den Prozess des Elements {0} in seinem Editor, um das Element zu ändern.",
   "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.": "Der Inscription-Server der Axon Ivy Engine hat nicht innerhalb von {0} Sekunden geantwortet.",
   "The inscription server of the Axon Ivy Engine closed the connection.": "Der Inscription-Server der Axon Ivy Engine hat die Verbindung geschlossen.",
-  "The Axon Ivy Designer has no API version {0}.": "Der Axon Ivy Designer hat keine API-Version {0}."
+  "The Axon Ivy Designer has no API version {0}.": "Der Axon Ivy Designer hat keine API-Version {0}.",
+  "The extension {0} has no command {1}.": "Die Erweiterung {0} hat keinen Befehl {1}.",
+  "The command {0} failed: {1}": "Der Befehl {0} ist fehlgeschlagen: {1}"
 }

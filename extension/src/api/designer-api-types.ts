@@ -67,6 +67,12 @@ export interface DesignerApi {
   dataClasses(project: ProjectContext): Promise<DataClass[]>;
 }
 
+/**
+ * What the Designer passes to the command of a button of a program element: the element and the URI of its process
+ * file. The button names the extension and its command; the extension has to contribute the command.
+ */
+export type ProgramButtonArgs = ElementId & { uri: string };
+
 /** The exports of the Designer extension. */
 export interface DesignerExports {
   /** @throws for a version that this Designer does not have */

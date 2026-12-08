@@ -368,5 +368,7 @@
   "Open the process of the element {0} in its editor to change the element.": "要素を変更するには、要素 {0} のプロセスをエディターで開いてください。",
   "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.": "Axon Ivy Engine のインスクリプションサーバーが {0} 秒以内に応答しませんでした。",
   "The inscription server of the Axon Ivy Engine closed the connection.": "Axon Ivy Engine のインスクリプションサーバーが接続を閉じました。",
-  "The Axon Ivy Designer has no API version {0}.": "Axon Ivy Designer に API バージョン {0} はありません。"
+  "The Axon Ivy Designer has no API version {0}.": "Axon Ivy Designer に API バージョン {0} はありません。",
+  "The extension {0} has no command {1}.": "拡張機能 {0} にはコマンド {1} がありません。",
+  "The command {0} failed: {1}": "コマンド {0} が失敗しました: {1}"
 }

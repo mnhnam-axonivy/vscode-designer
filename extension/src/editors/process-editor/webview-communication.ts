@@ -35,6 +35,7 @@ import { IvyBrowserViewProvider } from '../../views/browser/ivy-browser-view-pro
 import { JavaProvider } from '../ivy-script/java-provider';
 import { isAllTypesSearchRequest, isSearchResult } from '../notification-helper';
 import { WebSocketForwarder } from '../websocket-forwarder';
+import { onInscriptionRefresh } from './inscription-refresh';
 import { handleActionLocal, type SendInscriptionNotification } from './inscription-view/action-handlers';
 import { registerDefinitionNavigation } from '../ivy-script/definition-navigation';
 import { addJavaCompletionDocumentation, javaCompletionDocumentation } from '../ivy-script/java-completion-documentation';
@@ -117,6 +118,17 @@ class InscriptionWebSocketForwarder extends WebSocketForwarder {
     this.sendInscriptionNotification = (type: string) =>
       this.messenger.sendNotification(this.notificationType, this.messageParticipant, JSON.stringify({ method: type }));
     this.javaCompletion = new JavaProvider(document.uri);
+  }
+
+  // the engine does not tell this view when another client saves the element
+  private readonly refresh = onInscriptionRefresh(() => {
+    this.sendInscriptionNotification('dataChanged');
+    this.sendInscriptionNotification('validation');
+  });
+
+  override dispose() {
+    this.refresh.dispose();
+    super.dispose();
   }
 
   protected override handleClientMessage(message: unknown) {

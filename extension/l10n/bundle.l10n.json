@@ -366,5 +366,7 @@
   "The Axon Ivy Engine is not running yet.": "The Axon Ivy Engine is not running yet.",
   "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.": "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.",
   "The inscription server of the Axon Ivy Engine closed the connection.": "The inscription server of the Axon Ivy Engine closed the connection.",
-  "The Axon Ivy Designer has no API version {0}.": "The Axon Ivy Designer has no API version {0}."
+  "The Axon Ivy Designer has no API version {0}.": "The Axon Ivy Designer has no API version {0}.",
+  "The element {0} is not a program element that can be changed.": "The element {0} is not a program element that can be changed.",
+  "Open the process of the element {0} in its editor to change the element.": "Open the process of the element {0} in its editor to change the element."
 }

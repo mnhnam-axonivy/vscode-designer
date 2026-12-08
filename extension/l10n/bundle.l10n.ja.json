@@ -364,5 +364,9 @@
   "Dialog Form converted to JSF:\n- View: '{0}'\n- Removed Form: '{1}'": "ダイアログフォームを JSF に変換しました:\n- ビュー: '{0}'\n- 削除したフォーム: '{1}'",
   "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.": "{0} の Axon Ivy Engine のインスクリプションサーバーに接続できません。",
   "The Axon Ivy Engine is not running yet.": "Axon Ivy Engine はまだ実行されていません。",
-  "The element {0} is not a program element that can be changed.": "要素 {0} は変更できるプログラム要素ではありません。"
+  "The element {0} is not a program element that can be changed.": "要素 {0} は変更できるプログラム要素ではありません。",
+  "Open the process of the element {0} in its editor to change the element.": "要素を変更するには、要素 {0} のプロセスをエディターで開いてください。",
+  "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.": "Axon Ivy Engine のインスクリプションサーバーが {0} 秒以内に応答しませんでした。",
+  "The inscription server of the Axon Ivy Engine closed the connection.": "Axon Ivy Engine のインスクリプションサーバーが接続を閉じました。",
+  "The Axon Ivy Designer has no API version {0}.": "Axon Ivy Designer に API バージョン {0} はありません。"
 }

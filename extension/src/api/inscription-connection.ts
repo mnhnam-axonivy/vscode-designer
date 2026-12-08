@@ -5,6 +5,7 @@ import { createWebSocket, toSocketConnection } from '../engine/ws-client';
 export type InscriptionRequest = <T>(method: string, params?: unknown) => Promise<T>;
 
 const INSCRIPTION_ENDPOINT = 'ivy-inscription-lsp';
+const TIMEOUT_SECONDS = 30;
 
 export const runningEngine = (websocketUrl: URL | undefined) => {
   if (!websocketUrl) {
@@ -13,27 +14,44 @@ export const runningEngine = (websocketUrl: URL | undefined) => {
   return websocketUrl;
 };
 
-export const withInscription = async <T>(websocketUrl: URL, run: (request: InscriptionRequest) => Promise<T>) => {
+/** A connection to the inscription server for the requests of run; it fails if the server closes it or does not answer. */
+export const withInscription = async <T>(websocketUrl: URL, run: (request: InscriptionRequest) => Promise<T>): Promise<T> => {
   const url = new URL(INSCRIPTION_ENDPOINT, websocketUrl);
   const webSocket = createWebSocket(url);
-  await new Promise<void>((resolve, reject) => {
-    webSocket.addEventListener('open', () => resolve(), { once: true });
-    webSocket.addEventListener(
-      'error',
-      () => reject(new Error(l10n.t('Cannot connect to the inscription server of the Axon Ivy Engine at {0}.', url.toString()))),
-      { once: true }
+  let opened = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  // vscode-jsonrpc rejects a pending request only when the connection is disposed, not when the socket closes
+  const failed = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () => reject(new Error(l10n.t('The inscription server of the Axon Ivy Engine did not answer within {0} seconds.', TIMEOUT_SECONDS))),
+      TIMEOUT_SECONDS * 1000
     );
+    const fail = () =>
+      reject(
+        new Error(
+          opened
+            ? l10n.t('The inscription server of the Axon Ivy Engine closed the connection.')
+            : l10n.t('Cannot connect to the inscription server of the Axon Ivy Engine at {0}.', url.toString())
+        )
+      );
+    webSocket.addEventListener('error', fail, { once: true });
+    webSocket.addEventListener('close', fail, { once: true });
   });
-  const { reader, writer } = toSocketConnection(webSocket);
-  const connection = createMessageConnection(reader, writer);
-  connection.listen();
   try {
-    await connection.sendRequest('initialize');
-    return await run(<R>(method: string, params?: unknown) =>
-      params === undefined ? connection.sendRequest<R>(method) : connection.sendRequest<R>(method, params)
-    );
+    await Promise.race([new Promise<void>(resolve => webSocket.addEventListener('open', () => resolve(), { once: true })), failed]);
+    opened = true;
+    const { reader, writer } = toSocketConnection(webSocket);
+    const connection = createMessageConnection(reader, writer);
+    connection.listen();
+    try {
+      const request: InscriptionRequest = <R>(method: string, params?: unknown) =>
+        params === undefined ? connection.sendRequest<R>(method) : connection.sendRequest<R>(method, params);
+      return await Promise.race([connection.sendRequest('initialize').then(() => run(request)), failed]);
+    } finally {
+      connection.dispose();
+    }
   } finally {
-    connection.dispose();
+    clearTimeout(timer);
     webSocket.close(1000);
   }
 };

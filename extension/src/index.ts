@@ -3,6 +3,8 @@ import { l10n, type ExtensionContext } from 'vscode';
 import { Messenger, type MessengerDiagnostic } from 'vscode-messenger';
 import { LocalMcpServer } from './ai/tools/local-mcp';
 import { registerTools } from './ai/tools/tools';
+import { designerExports } from './api/designer-api';
+import type { DesignerExports } from './api/designer-api-types';
 import { checkSettings } from './base/check-settings';
 import { executeCommand, registerCommand } from './base/commands';
 import { config } from './base/configurations';
@@ -30,7 +32,7 @@ let localMcpServer: LocalMcpServer;
 let localMcpStartup: Promise<void> | undefined;
 export const messenger = new Messenger({ ignoreHiddenViews: false });
 
-export async function activate(context: ExtensionContext): Promise<MessengerDiagnostic> {
+export async function activate(context: ExtensionContext): Promise<MessengerDiagnostic & DesignerExports> {
   StatusBar.init(context);
   StatusBar.overrideStatusBar({
     text: l10n.t('Activating...'),
@@ -72,7 +74,7 @@ export async function activate(context: ExtensionContext): Promise<MessengerDiag
     registerAddDependencyHandler(context);
     registerDownloadSourcesHandler(context);
     StatusBar.refreshStatusBar();
-    return messenger.diagnosticApi();
+    return { ...messenger.diagnosticApi(), ...designerExports };
   } catch (error) {
     StatusBar.overrideStatusBar({
       text: l10n.t('Activation failed'),

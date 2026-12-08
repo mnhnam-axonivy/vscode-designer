@@ -361,5 +361,10 @@
   "The action cannot be performed because the workspace is locked.": "ワークスペースがロックされているため、この操作を実行できません。",
   "Dependency '{0}' is available in multiple versions: {1}": "依存関係 '{0}' は複数のバージョンで利用可能です: {1}",
   "The selected dialog form does not belong to an Axon Ivy project: {0}": "選択したダイアログフォームは Axon Ivy プロジェクトに属していません: {0}",
-  "Dialog Form converted to JSF:\n- View: '{0}'\n- Removed Form: '{1}'": "ダイアログフォームを JSF に変換しました:\n- ビュー: '{0}'\n- 削除したフォーム: '{1}'"
+  "Dialog Form converted to JSF:\n- View: '{0}'\n- Removed Form: '{1}'": "ダイアログフォームを JSF に変換しました:\n- ビュー: '{0}'\n- 削除したフォーム: '{1}'",
+  "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.": "{0} の Axon Ivy Engine のインスクリプションサーバーに接続できません。",
+  "The Axon Ivy Engine is not running yet.": "Axon Ivy Engine はまだ実行されていません。",
+  "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.": "Axon Ivy Engine のインスクリプションサーバーが {0} 秒以内に応答しませんでした。",
+  "The inscription server of the Axon Ivy Engine closed the connection.": "Axon Ivy Engine のインスクリプションサーバーが接続を閉じました。",
+  "The Axon Ivy Designer has no API version {0}.": "Axon Ivy Designer に API バージョン {0} はありません。"
 }

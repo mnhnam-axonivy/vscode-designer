@@ -369,5 +369,8 @@
   "The Axon Ivy Designer has no API version {0}.": "The Axon Ivy Designer has no API version {0}.",
   "The element {0} is not a program element that can be changed.": "The element {0} is not a program element that can be changed.",
   "Open the process of the element {0} in its editor to change the element.": "Open the process of the element {0} in its editor to change the element.",
-  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application."
+  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.",
+  "The extension {0} has no command {1}.": "The extension {0} has no command {1}.",
+  "The command {0} failed: {1}": "The command {0} failed: {1}",
+  "A button of a program element names no extension and command: {0}": "A button of a program element names no extension and command: {0}"
 }

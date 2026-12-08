@@ -1,12 +1,7 @@
 import path from 'path';
 import type { ProjectBean } from '../engine/api/generated/client';
+import type { DataClass, ProjectContext } from './designer-api-types';
 import { runningEngine, withInscription, type InscriptionRequest } from './inscription-connection';
-
-export type ProjectContext = { app: string; project: string };
-
-export type DataClassField = { name: string; type: string; simpleType: string; description: string };
-
-export type DataClass = { name: string; fullQualifiedName: string; packageName: string; path: string; fields: DataClassField[] };
 
 type DataclassType = Omit<DataClass, 'fields'>;
 type Variable = { attribute: string; type: string; simpleType: string; description: string };
@@ -40,5 +35,5 @@ const readDataClasses = async (request: InscriptionRequest, context: ProjectCont
   );
 };
 
-export const dataClasses = (websocketUrl: URL | undefined, context: ProjectContext) =>
+export const dataClasses = async (websocketUrl: URL | undefined, context: ProjectContext) =>
   withInscription(runningEngine(websocketUrl), request => readDataClasses(request, context));

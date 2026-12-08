@@ -120,7 +120,7 @@ class InscriptionWebSocketForwarder extends WebSocketForwarder {
     this.javaCompletion = new JavaProvider(document.uri);
   }
 
-  // another client, e.g. an extension through the API, changed element data: the engine does not tell this view
+  // the engine does not tell this view when another client saves the element
   private readonly refresh = onInscriptionRefresh(() => {
     this.sendInscriptionNotification('dataChanged');
     this.sendInscriptionNotification('validation');

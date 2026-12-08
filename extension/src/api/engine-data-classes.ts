@@ -3,17 +3,10 @@ import { l10n } from 'vscode';
 import type { ProjectBean } from '../engine/api/generated/client';
 import { runningEngine, withInscription, type Engine, type InscriptionRequest } from './inscription-connection';
 
-/** A field of a data class, its type as the data class editor names it, e.g. String, BigDecimal or List<com.acme.Line>. */
 export type DataClassField = { name: string; type: string; simpleType: string; description: string };
 
-/**
- * A data class as the engine compiled it.
- *
- * @param path the .d.json file in its project, e.g. dataclass/com/acme/Invoice.d.json
- */
 export type DataClass = { name: string; fullQualifiedName: string; packageName: string; path: string; fields: DataClassField[] };
 
-// requests of the inscription server, see @axonivy/process-editor-inscription-protocol
 type InscriptionContext = { app: string; project: string };
 type DataclassType = Omit<DataClass, 'fields'>;
 type Variable = { attribute: string; type: string; simpleType: string; description: string };
@@ -24,14 +17,13 @@ const samePath = (first: string, second: string) => {
   return process.platform === 'win32' ? one.toLowerCase() === other.toLowerCase() : one === other;
 };
 
-/** The engine names a project by its application and its name: ~Developer-demo/Developer-demo/1/invoices is invoices of Developer-demo. */
+// ~Developer-demo/Developer-demo/1/invoices: app Developer-demo, project invoices
 export const engineProject = (projects: ProjectBean[], projectDirectory: string): InscriptionContext | undefined => {
   const project = projects.find(candidate => !candidate.id.isIar && samePath(candidate.projectDirectory, projectDirectory));
   const app = project?.id.id.split('/')[1];
   return project && app ? { app, project: project.id.project } : undefined;
 };
 
-/** The data classes of the project and of the projects it requires: a request for the list, then one per data class. */
 export const readDataClasses = async (request: InscriptionRequest, context: InscriptionContext): Promise<DataClass[]> => {
   const dataClasses = await request<DataclassType[]>('meta/scripting/dataClasses', context);
   return Promise.all(
@@ -48,7 +40,6 @@ export const readDataClasses = async (request: InscriptionRequest, context: Insc
   );
 };
 
-/** @throws while the engine does not run or does not know the project */
 export const engineDataClasses = async (engine: Engine | undefined, projectDirectory: string) => {
   const running = runningEngine(engine);
   const context = engineProject(await running.projects(), projectDirectory);

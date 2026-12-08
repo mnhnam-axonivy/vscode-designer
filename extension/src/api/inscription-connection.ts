@@ -3,15 +3,12 @@ import { l10n } from 'vscode';
 import type { ProjectBean } from '../engine/api/generated/client';
 import { createWebSocket, toSocketConnection } from '../engine/ws-client';
 
-/** The running engine: the web socket of its editors and its projects. */
 export type Engine = { websocketUrl: URL; projects: () => Promise<ProjectBean[]> };
 
-/** A request to the inscription server of the engine. */
 export type InscriptionRequest = <T>(method: string, params?: unknown) => Promise<T>;
 
 const INSCRIPTION_ENDPOINT = 'ivy-inscription-lsp';
 
-/** @throws while the engine does not run */
 export const runningEngine = (engine: Engine | undefined) => {
   if (!engine) {
     throw new Error(l10n.t('The Axon Ivy Engine is not running yet.'));
@@ -19,7 +16,6 @@ export const runningEngine = (engine: Engine | undefined) => {
   return engine;
 };
 
-/** A connection to the inscription server for the requests of one call, as the process editor opens it. */
 export const withInscription = async <T>(websocketUrl: URL, run: (request: InscriptionRequest) => Promise<T>) => {
   const url = new URL(INSCRIPTION_ENDPOINT, websocketUrl);
   const webSocket = createWebSocket(url);

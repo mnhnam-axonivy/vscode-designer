@@ -14,43 +14,11 @@ import {
 export type { DataClass, DataClassField } from './engine-data-classes';
 export type { ProcessData, ProgramConfig, ValidationMessage } from './program-elements';
 
-/**
- * What other extensions can use, as the exports of this extension:
- * <code>extensions.getExtension('axonivy.vscode-designer-14')?.exports</code>.
- */
 export interface DesignerApi {
-  /** Fires when the selection of the active process editor changes: its first selected element, or undefined. */
   onDidChangeSelectedElement: Event<SelectedElement>;
-  /**
-   * The data classes of a project and of the projects it requires, as the engine compiled them: with their fields, of
-   * the types the data class editor shows.
-   *
-   * @param projectDirectory the directory of the project
-   * @throws while the engine does not run or does not know the project
-   */
   dataClasses(projectDirectory: string): Promise<DataClass[]>;
-  /**
-   * The configuration of a program element, e.g. a Program Interface activity: its Java class and the values of its
-   * editor, by their keys.
-   *
-   * @returns undefined for another element
-   * @throws while the engine does not run
-   */
   programConfig(element: ElementId): Promise<ProgramConfig | undefined>;
-  /**
-   * Saves values into the configuration of a program element as it is now: an empty or undefined value removes its
-   * key, the other keys keep theirs. The inscription views of the open process editors reload the element.
-   *
-   * @returns the validation messages of the element
-   * @throws for another element, one that cannot be changed, or while the engine does not run
-   */
   saveProgramConfig(element: ElementId, values: Record<string, string | undefined>): Promise<ValidationMessage[]>;
-  /**
-   * The process data an element reads, as the scripts of its editor see it: the variables, e.g. in, and the fields of
-   * every type they lead to.
-   *
-   * @throws while the engine does not run
-   */
   processData(element: ElementId): Promise<ProcessData>;
 }
 

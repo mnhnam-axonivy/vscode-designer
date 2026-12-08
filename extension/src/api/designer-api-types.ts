@@ -24,6 +24,15 @@ export type ProcessDataField = { attribute: string; type: string; simpleType: st
 /** The process data an element reads: its variables, e.g. in, and the fields of every type they lead to, by type. */
 export type ProcessData = { variables: ProcessDataField[]; types: Record<string, ProcessDataField[]> };
 
+/** A project as the engine addresses it: its application and its name. */
+export type ProjectContext = { app: string; project: string };
+
+/** A field of a data class; the type is its full name, e.g. List<com.acme.Line>, the simple type as the data class editor shows it. */
+export type DataClassField = { name: string; type: string; simpleType: string; description: string };
+
+/** A data class as the engine compiled it. */
+export type DataClass = { name: string; fullQualifiedName: string; packageName: string; path: string; fields: DataClassField[] };
+
 export interface DesignerApi {
   /**
    * @returns the configuration of a program element; undefined for any other element
@@ -47,6 +56,19 @@ export interface DesignerApi {
    * @throws while the engine does not run
    */
   processData(element: ElementId): Promise<ProcessData>;
+
+  /**
+   * @returns the project of a project directory of the workspace, as the engine addresses it; undefined if it does not
+   * know it
+   * @throws while the engine does not run, or if it names the project in a way that this Designer cannot read
+   */
+  project(projectDirectory: string): Promise<ProjectContext | undefined>;
+
+  /**
+   * @returns the data classes of a project and of the projects it requires, as the engine compiled them
+   * @throws while the engine does not run
+   */
+  dataClasses(project: ProjectContext): Promise<DataClass[]>;
 }
 
 /** The exports of the Designer extension. */

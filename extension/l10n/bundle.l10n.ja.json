@@ -368,5 +368,6 @@
   "The inscription server of the Axon Ivy Engine closed the connection.": "Axon Ivy Engine のインスクリプションサーバーが接続を閉じました。",
   "The Axon Ivy Designer has no API version {0}.": "Axon Ivy Designer に API バージョン {0} はありません。",
   "The element {0} is not a program element that can be changed.": "要素 {0} は変更できるプログラム要素ではありません。",
-  "Open the process of the element {0} in its editor to change the element.": "要素を変更するには、要素 {0} のプロセスをエディターで開いてください。"
+  "Open the process of the element {0} in its editor to change the element.": "要素を変更するには、要素 {0} のプロセスをエディターで開いてください。",
+  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "Axon Ivy Engine はプロジェクト {0} を {1} と命名しています。この Designer はそのアプリケーションを読み取れません。"
 }

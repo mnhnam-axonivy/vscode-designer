@@ -13,6 +13,7 @@ import {
 } from 'vscode';
 import type { KnownCommand } from '../base/commands';
 import { JavaClassPathReader } from '../base/java-class-path-reader';
+import { isSamePath } from '../base/path-util';
 import type { ProjectBean } from '../engine/api/generated/client';
 import { IvyDiagnostics } from '../engine/diagnostics';
 import { iarContentEngineFileUri, IarContentFileSystemProvider, iarContentUri } from './iar-content-provider';
@@ -177,9 +178,7 @@ export class IvyProjectTreeDataProvider implements TreeDataProvider<Entry> {
 
   private async getEngineIarDependenciesForWorkspaceProject(projectDirectory: string) {
     const [engineProjects, engineIarProjects] = await Promise.all([this.getEngineProjects(), this.getIarProjects()]);
-    const workspaceProject = engineProjects.find(
-      project => !project.id.isIar && path.resolve(project.projectDirectory) === path.resolve(projectDirectory)
-    );
+    const workspaceProject = engineProjects.find(project => !project.id.isIar && isSamePath(project.projectDirectory, projectDirectory));
     if (!workspaceProject) {
       return [];
     }

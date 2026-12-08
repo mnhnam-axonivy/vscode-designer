@@ -363,6 +363,5 @@
   "The selected dialog form does not belong to an Axon Ivy project: {0}": "選択したダイアログフォームは Axon Ivy プロジェクトに属していません: {0}",
   "Dialog Form converted to JSF:\n- View: '{0}'\n- Removed Form: '{1}'": "ダイアログフォームを JSF に変換しました:\n- ビュー: '{0}'\n- 削除したフォーム: '{1}'",
   "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.": "{0} の Axon Ivy Engine のインスクリプションサーバーに接続できません。",
-  "The Axon Ivy Engine is not running yet.": "Axon Ivy Engine はまだ実行されていません。",
-  "The Axon Ivy Engine does not know the project {0} yet.": "Axon Ivy Engine はプロジェクト {0} をまだ認識していません。"
+  "The Axon Ivy Engine is not running yet.": "Axon Ivy Engine はまだ実行されていません。"
 }

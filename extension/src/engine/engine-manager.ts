@@ -148,8 +148,7 @@ export class IvyEngineManager {
     let devContextPath = this.ivyEngineApi.devContextPath;
     devContextPath += devContextPath.endsWith('/') ? '' : '/';
     this.websocketUrl = new URL(devContextPath, toWebSocketUrl(this.resolvedEngineUrl));
-    const ivyEngineApi = this.ivyEngineApi;
-    setEngine({ websocketUrl: this.websocketUrl, projects: () => ivyEngineApi.projects() });
+    setEngine(this.websocketUrl);
     WebIdeWebSocketProvider(this.websocketUrl);
     await IvyDiagnostics.instance.refresh();
   }

@@ -7,6 +7,7 @@ import { processData, programConfig, updateProgramConfig } from './program-eleme
 let websocketUrl: URL | undefined;
 let engineProjects: () => Promise<ProjectBean[] | undefined> = async () => undefined;
 
+// the API answers the types of the protocol of the process editor: here they have to fit its own copies
 const designerApi: DesignerApi = {
   programConfig: element => programConfig(websocketUrl, element),
   updateProgramConfig: (element, values) => updateProgramConfig(websocketUrl, element, values),

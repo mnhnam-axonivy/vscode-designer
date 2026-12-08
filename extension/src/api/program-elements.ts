@@ -1,10 +1,8 @@
+import type { InscriptionData } from '@axonivy/process-editor-inscription-protocol';
 import { l10n, TabInputCustom, window, workspace, type Uri } from 'vscode';
 import { refreshInscriptions } from '../editors/process-editor/inscription-refresh';
-import type { ElementId, ProcessData, ProgramConfig, ValidationMessage } from './designer-api-types';
+import type { ElementId, ProgramConfig } from './designer-api-types';
 import { runningEngine, withInscription, type InscriptionRequest } from './inscription-connection';
-
-type ElementData = { config?: { javaClass?: unknown; userConfig?: unknown } } & Record<string, unknown>;
-type InscriptionData = { readonly: boolean; data: ElementData };
 
 // see ProcessEditorProvider.viewType
 const PROCESS_EDITOR = 'ivy.glspDiagram';
@@ -12,9 +10,10 @@ const PROGRAM_EDITOR = 'userConfig';
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
+// the protocol types the configuration of an element as that of every kind of element: a program element is checked here
 const programConfigOf = ({ readonly, data }: InscriptionData): ProgramConfig | undefined => {
-  const javaClass = data.config?.javaClass;
-  const userConfig = data.config?.userConfig;
+  const javaClass: unknown = data.config?.javaClass;
+  const userConfig: unknown = data.config?.userConfig;
   if (typeof javaClass !== 'string' || !isRecord(userConfig)) {
     return undefined;
   }
@@ -43,10 +42,10 @@ const isProcessOpen = async ({ pid }: ElementId) => {
 };
 
 const readProgramConfig = async (request: InscriptionRequest, element: ElementId) =>
-  programConfigOf(await request<InscriptionData>('data', context(element)));
+  programConfigOf(await request('data', context(element)));
 
 const writeProgramConfig = async (request: InscriptionRequest, element: ElementId, values: Record<string, string | undefined>) => {
-  const current = await request<InscriptionData>('data', context(element));
+  const current = await request('data', context(element));
   const config = programConfigOf(current);
   if (!config || current.readonly) {
     throw new Error(l10n.t('The element {0} is not a program element that can be changed.', element.pid));
@@ -55,7 +54,7 @@ const writeProgramConfig = async (request: InscriptionRequest, element: ElementI
   const kept = Object.entries(config.userConfig).filter(([key]) => !(key in values));
   const userConfig = Object.fromEntries([...kept, ...changed]);
   const data = { ...current.data, config: { ...current.data.config, userConfig } };
-  return request<ValidationMessage[]>('saveData', { context: context(element), data });
+  return request('saveData', { context: context(element), data });
 };
 
 export const programConfig = async (websocketUrl: URL | undefined, element: ElementId) =>
@@ -77,5 +76,5 @@ export const updateProgramConfig = async (
 
 export const processData = async (websocketUrl: URL | undefined, element: ElementId) =>
   withInscription(runningEngine(websocketUrl), request =>
-    request<ProcessData>('meta/scripting/in', { context: context(element), location: PROGRAM_EDITOR })
+    request('meta/scripting/in', { context: context(element), location: PROGRAM_EDITOR })
   );

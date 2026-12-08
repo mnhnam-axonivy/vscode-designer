@@ -6,13 +6,6 @@ export type { DataClass, DataClassField } from './engine-data-classes';
 
 export interface DesignerApi {
   onDidChangeSelectedElement: Event<SelectedElement>;
-  /**
-   * The data classes of a project and of the projects it requires, as the engine compiled them: with their fields, of
-   * the types the data class editor shows.
-   *
-   * @param projectDirectory the directory of the project
-   * @throws while the engine does not run or does not know the project
-   */
   dataClasses(projectDirectory: string): Promise<DataClass[]>;
 }
 

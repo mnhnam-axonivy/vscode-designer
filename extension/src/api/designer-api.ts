@@ -4,12 +4,7 @@ import { engineDataClasses, type DataClass, type Engine } from './engine-data-cl
 
 export type { DataClass, DataClassField } from './engine-data-classes';
 
-/**
- * What other extensions can use, as the exports of this extension:
- * <code>extensions.getExtension('axonivy.vscode-designer-14')?.exports</code>.
- */
 export interface DesignerApi {
-  /** Fires when the selection of the active process editor changes: its first selected element, or undefined. */
   onDidChangeSelectedElement: Event<SelectedElement>;
   /**
    * The data classes of a project and of the projects it requires, as the engine compiled them: with their fields, of

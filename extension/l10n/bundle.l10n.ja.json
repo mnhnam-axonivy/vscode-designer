@@ -371,5 +371,6 @@
   "The Axon Ivy Designer has no API version {0}.": "Axon Ivy Designer に API バージョン {0} はありません。",
   "The extension {0} has no command {1}.": "拡張機能 {0} にはコマンド {1} がありません。",
   "The command {0} failed: {1}": "コマンド {0} が失敗しました: {1}",
-  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "Axon Ivy Engine はプロジェクト {0} を {1} と命名しています。この Designer はそのアプリケーションを読み取れません。"
+  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "Axon Ivy Engine はプロジェクト {0} を {1} と命名しています。この Designer はそのアプリケーションを読み取れません。",
+  "A button of a program element names no extension and command: {0}": "プログラム要素のボタンが拡張機能とコマンドを指定していません: {0}"
 }

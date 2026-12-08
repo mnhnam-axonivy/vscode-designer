@@ -11,7 +11,7 @@ import { handleOpenProgram } from './open-program';
 
 export type SendInscriptionNotification = (type: keyof InscriptionNotificationTypes) => void;
 
-export const handleActionLocal = (msg: unknown, sendInscriptionNotification: SendInscriptionNotification, process: Uri) => {
+export const handleActionLocal = (msg: unknown, sendInscriptionNotification: SendInscriptionNotification, processFile: Uri) => {
   if (isAction<InscriptionActionArgs>(msg)) {
     switch (msg.params.actionId) {
       case 'openPage':
@@ -53,7 +53,7 @@ export const handleActionLocal = (msg: unknown, sendInscriptionNotification: Sen
         logWarningMessage(l10n.t("Action '{0}' is not yet implemented.", msg.params.actionId));
         break;
       case 'extensionAction':
-        handleExtensionAction(msg.params, process);
+        handleExtensionAction(msg.params, processFile);
         break;
       default:
         noUnknownAction(msg.params.actionId);

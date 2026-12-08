@@ -371,5 +371,6 @@
   "The Axon Ivy Designer has no API version {0}.": "Der Axon Ivy Designer hat keine API-Version {0}.",
   "The extension {0} has no command {1}.": "Die Erweiterung {0} hat keinen Befehl {1}.",
   "The command {0} failed: {1}": "Der Befehl {0} ist fehlgeschlagen: {1}",
-  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "Die Axon Ivy Engine benennt das Projekt {0} {1}: Dieser Designer kann seine Anwendung nicht lesen."
+  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "Die Axon Ivy Engine benennt das Projekt {0} {1}: Dieser Designer kann seine Anwendung nicht lesen.",
+  "A button of a program element names no extension and command: {0}": "Eine Schaltfläche eines Programmelements nennt keine Erweiterung und keinen Befehl: {0}"
 }

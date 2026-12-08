@@ -364,13 +364,13 @@
   "The selected dialog form does not belong to an Axon Ivy project: {0}": "The selected dialog form does not belong to an Axon Ivy project: {0}",
   "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.": "Cannot connect to the inscription server of the Axon Ivy Engine at {0}.",
   "The Axon Ivy Engine is not running yet.": "The Axon Ivy Engine is not running yet.",
-  "The element {0} is not a program element that can be changed.": "The element {0} is not a program element that can be changed.",
-  "Open the process of the element {0} in its editor to change the element.": "Open the process of the element {0} in its editor to change the element.",
   "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.": "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.",
   "The inscription server of the Axon Ivy Engine closed the connection.": "The inscription server of the Axon Ivy Engine closed the connection.",
   "The Axon Ivy Designer has no API version {0}.": "The Axon Ivy Designer has no API version {0}.",
+  "The element {0} is not a program element that can be changed.": "The element {0} is not a program element that can be changed.",
+  "Open the process of the element {0} in its editor to change the element.": "Open the process of the element {0} in its editor to change the element.",
+  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.",
   "The extension {0} has no command {1}.": "The extension {0} has no command {1}.",
   "The command {0} failed: {1}": "The command {0} failed: {1}",
-  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.",
   "A button of a program element names no extension and command: {0}": "A button of a program element names no extension and command: {0}"
 }

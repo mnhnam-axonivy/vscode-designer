@@ -368,5 +368,6 @@
   "Open the process of the element {0} in its editor to change the element.": "Open the process of the element {0} in its editor to change the element.",
   "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.": "The inscription server of the Axon Ivy Engine did not answer within {0} seconds.",
   "The inscription server of the Axon Ivy Engine closed the connection.": "The inscription server of the Axon Ivy Engine closed the connection.",
-  "The Axon Ivy Designer has no API version {0}.": "The Axon Ivy Designer has no API version {0}."
+  "The Axon Ivy Designer has no API version {0}.": "The Axon Ivy Designer has no API version {0}.",
+  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application."
 }

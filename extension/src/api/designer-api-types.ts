@@ -57,7 +57,11 @@ export interface DesignerApi {
    */
   processData(element: ElementId): Promise<ProcessData>;
 
-  /** @returns the project of a project directory of the workspace, as the engine addresses it; undefined if it does not know it */
+  /**
+   * @returns the project of a project directory of the workspace, as the engine addresses it; undefined if it does not
+   * know it
+   * @throws while the engine does not run, or if it names the project in a way that this Designer cannot read
+   */
   project(projectDirectory: string): Promise<ProjectContext | undefined>;
 
   /**

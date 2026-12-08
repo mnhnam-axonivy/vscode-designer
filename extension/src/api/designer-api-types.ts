@@ -33,8 +33,8 @@ export interface DesignerApi {
 
   /**
    * Changes values of the configuration of a program element, as an edit in its inscription does: the engine changes
-   * the element, and the editor of its process shows the change, not saved yet. An empty value removes its key; the
-   * other keys keep their values.
+   * the element, and the editor of its process shows the change, not saved yet. An empty value, also one of only
+   * whitespace, removes its key, where an edit in the inscription keeps an empty value; the other keys keep their values.
    *
    * @returns the messages of the engine about the element after the change
    * @throws while no editor has the process of the element open, for an element that is no program element or cannot

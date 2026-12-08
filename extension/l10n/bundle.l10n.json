@@ -370,5 +370,6 @@
   "The inscription server of the Axon Ivy Engine closed the connection.": "The inscription server of the Axon Ivy Engine closed the connection.",
   "The Axon Ivy Designer has no API version {0}.": "The Axon Ivy Designer has no API version {0}.",
   "The extension {0} has no command {1}.": "The extension {0} has no command {1}.",
-  "The command {0} failed: {1}": "The command {0} failed: {1}"
+  "The command {0} failed: {1}": "The command {0} failed: {1}",
+  "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application.": "The Axon Ivy Engine names the project {0} {1}: this Designer cannot read its application."
 }

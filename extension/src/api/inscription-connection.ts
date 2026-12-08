@@ -1,8 +1,15 @@
 import { createMessageConnection } from '@axonivy/jsonrpc';
+import type { InscriptionRequestTypes } from '@axonivy/process-editor-inscription-protocol';
 import { l10n } from 'vscode';
 import { createWebSocket, toSocketConnection } from '../engine/ws-client';
 
-export type InscriptionRequest = <T>(method: string, params?: unknown) => Promise<T>;
+type Method = keyof InscriptionRequestTypes & string;
+
+/** A request of the inscription server, typed as the protocol of the process editor types it. */
+export type InscriptionRequest = <M extends Method>(
+  method: M,
+  params: InscriptionRequestTypes[M][0]
+) => Promise<InscriptionRequestTypes[M][1]>;
 
 const INSCRIPTION_ENDPOINT = 'ivy-inscription-lsp';
 const TIMEOUT_SECONDS = 30;
@@ -44,8 +51,8 @@ export const withInscription = async <T>(websocketUrl: URL, run: (request: Inscr
     const connection = createMessageConnection(reader, writer);
     connection.listen();
     try {
-      const request: InscriptionRequest = <R>(method: string, params?: unknown) =>
-        params === undefined ? connection.sendRequest<R>(method) : connection.sendRequest<R>(method, params);
+      const request: InscriptionRequest = <M extends Method>(method: M, params: InscriptionRequestTypes[M][0]) =>
+        connection.sendRequest<InscriptionRequestTypes[M][1]>(method, params);
       return await Promise.race([connection.sendRequest('initialize').then(() => run(request)), failed]);
     } finally {
       connection.dispose();

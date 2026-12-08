@@ -15,7 +15,6 @@ import {
 } from '@eclipse-glsp/vscode-integration';
 import type { StatusBarItem } from 'vscode';
 import { EventEmitter, Uri, commands, window } from 'vscode';
-import { fireSelectedElement } from '../../api/designer-api';
 import { logErrorMessage, logInformationMessage, logWarningMessage } from '../../base/logging-util';
 import type { SelectedElement } from '../../base/process-editor-connector';
 import { iarContentUriFromEngineUri } from '../../project-explorer/iar-content-provider';
@@ -70,15 +69,13 @@ export class ProcessVscodeConnector extends GlspVscodeConnector {
     return {
       app: client.app,
       project: client.project,
-      pid: pid,
-      uri: client.document.uri.toString()
+      pid: pid
     };
   }
 
   private selectionChange(selection: SelectionState) {
     const selectedElement = this.toSelectedElement(selection.selectedElementsIDs);
     this.emitter.fire(selectedElement);
-    fireSelectedElement(selectedElement);
   }
 
   private toSelectedElement(pids: string[]): SelectedElement {
